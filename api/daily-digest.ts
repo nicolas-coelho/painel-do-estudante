@@ -541,7 +541,7 @@ async function generateGeminiDigestReport(
   if (!geminiApiKey) return null;
 
   const geminiModel = (
-    process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash'
+    process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash'
   ).replace(/^models\//, '');
   const prompt = [
     'Você é o consultor do Painel do Estudante gerando um resumo matinal compacto para e-mail.',

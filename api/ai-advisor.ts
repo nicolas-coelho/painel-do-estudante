@@ -460,10 +460,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const geminiApiKey = process.env.GEMINI_API_KEY?.trim() || '';
   const configuredModel = (
-    process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash'
+    process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash'
   ).replace(/^models\//, '');
   const modelCandidates = Array.from(
-    new Set([configuredModel, 'gemini-2.5-flash', 'gemini-2.0-flash'])
+    new Set([configuredModel, 'gemini-3.8-flash', 'gemini-2.5-flash'])
   );
   const geminiModel = modelCandidates[0];
 
