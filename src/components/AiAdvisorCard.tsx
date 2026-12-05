@@ -229,6 +229,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
     null
   );
   const autoAttemptedRef = useRef<string | null>(null);
+  const isFetchingRef = useRef(false);
 
   // Atualiza o período ativo automaticamente ao virar de turno (05h, 12h, 18h)
   useEffect(() => {
@@ -260,7 +261,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
   ).length;
 
   useEffect(() => {
-    if (!isCloudHydrated || !firebaseUser || !uid || isLoading) return;
+    if (!isCloudHydrated || !firebaseUser || !uid || isFetchingRef.current) return;
     const hasAnyData =
       courses.length > 0 || tasks.length > 0 || personalBills.length > 0;
     if (!hasAnyData) return;
@@ -282,6 +283,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
     let cancelled = false;
 
     const fetchPeriodAdvisory = async () => {
+      isFetchingRef.current = true;
       setIsLoading(true);
       setErrorState(null);
 
@@ -334,6 +336,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
           setErrorState({ message: err?.message || 'Erro de conexão ao consultar a IA.' });
         }
       } finally {
+        isFetchingRef.current = false;
         if (!cancelled) {
           setIsLoading(false);
         }
@@ -359,7 +362,6 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
     personalAppointments,
     report,
     cachedSlotKey,
-    isLoading,
   ]);
 
   const formatTimestampBadge = (rep: AiAdvisoryReport) => {

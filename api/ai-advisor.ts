@@ -459,9 +459,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const geminiApiKey = process.env.GEMINI_API_KEY?.trim() || '';
-  const geminiModel = (
-    process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash'
+  const configuredModel = (
+    process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash'
   ).replace(/^models\//, '');
+  const modelCandidates = Array.from(
+    new Set([configuredModel, 'gemini-2.5-flash', 'gemini-2.0-flash'])
+  );
+  const geminiModel = modelCandidates[0];
 
   if (!geminiApiKey) {
     return res.status(503).json({
@@ -616,16 +620,48 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
-    const geminiRes = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig,
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
+    let geminiRes: Response | null = null;
+    let usedModel = geminiModel;
+
+    for (const candidateModel of modelCandidates) {
+      const candidateConfig: Record<string, any> = { ...generationConfig };
+      if (/^gemini-3/i.test(candidateModel)) {
+        candidateConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+        delete candidateConfig.temperature;
+      } else if (candidateModel.includes('2.5')) {
+        candidateConfig.temperature = 0.3;
+        candidateConfig.thinkingConfig = { thinkingBudget: 0 };
+      } else {
+        candidateConfig.temperature = 0.3;
+        delete candidateConfig.thinkingConfig;
+      }
+
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidateModel)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+      const attemptRes = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: candidateConfig,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+
+      geminiRes = attemptRes;
+      usedModel = candidateModel;
+
+      // Se o modelo não existir (404) ou rejeitar config (400), tenta o próximo fallback
+      if (attemptRes.status !== 404 && attemptRes.status !== 400) {
+        break;
+      }
+    }
+
+    if (!geminiRes) {
+      return res.status(502).json({
+        success: false,
+        error: 'Nenhum modelo Gemini disponível respondeu.',
+      });
+    }
 
     if (geminiRes.status === 429) {
       return res.status(429).json({
@@ -658,7 +694,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const parsed = parseJsonFromGemini(text);
-    const report = normalizeReport(parsed, todayStr, geminiModel, slot);
+    const report = normalizeReport(parsed, todayStr, usedModel, slot);
 
     if (slotReportCache.size >= MAX_SLOT_CACHE_SIZE) {
       const oldestKey = slotReportCache.keys().next().value;
