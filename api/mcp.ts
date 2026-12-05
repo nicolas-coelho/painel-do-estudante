@@ -1,5 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createSign } from 'node:crypto';
+import {
+  getRequestOrigin,
+  isEmailAllowedForMcp,
+  verifyOAuthPayload,
+} from './_mcpAuth.js';
 
 // ============================================================================
 // CONFIGURAÇÃO DO FIRESTORE & AUTENTICAÇÃO OAUTH2 (NATIVO NODE:CRYPTO)
@@ -1928,17 +1933,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).end();
   }
 
-  // Verificação opcional de chave de API se configurada no ambiente
+  // Autenticação: OAuth 2.1 Bearer (preferencial) ou chave estática MCP_API_KEY/MCP_SECRET
+  const origin = getRequestOrigin(req);
+  const authHeader = req.headers.authorization || (req.headers['x-api-key'] as string);
+  const rawToken = authHeader?.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : typeof authHeader === 'string'
+      ? authHeader.trim()
+      : '';
+
+  const oauthPayload = rawToken ? verifyOAuthPayload(rawToken, 'access') : null;
+  const authUser =
+    oauthPayload && isEmailAllowedForMcp(oauthPayload.email)
+      ? { uid: oauthPayload.sub, email: oauthPayload.email }
+      : null;
+
   const configuredSecret = process.env.MCP_API_KEY || process.env.MCP_SECRET;
-  if (configuredSecret) {
-    const authHeader = req.headers.authorization || (req.headers['x-api-key'] as string);
-    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : authHeader;
-    if (token !== configuredSecret) {
-      return res.status(401).json({
-        jsonrpc: '2.0',
-        error: { code: -32001, message: 'Acesso não autorizado. Chave MCP inválida.' },
-      });
-    }
+  const isApiKeyValid = Boolean(configuredSecret && rawToken && rawToken === configuredSecret);
+  const allowUnauthenticated = process.env.MCP_ALLOW_UNAUTHENTICATED === 'true';
+
+  if (!authUser && !isApiKeyValid && !allowUnauthenticated) {
+    res.setHeader(
+      'WWW-Authenticate',
+      `Bearer resource_metadata="${origin}/.well-known/oauth-protected-resource", scope="mcp:tools"`
+    );
+    return res.status(401).json({
+      jsonrpc: '2.0',
+      error: {
+        code: -32001,
+        message: 'Acesso não autorizado. Conecte sua conta Google via OAuth ou informe uma chave MCP válida.',
+      },
+    });
   }
 
   // --------------------------------------------------------------------------
@@ -1994,8 +2019,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         firestoreMode: sa ? 'service-account-oauth2' : 'rest-fallback',
         writesReady: Boolean(sa),
         adminInitError: adminInitError || null,
-        authProtected: Boolean(configuredSecret),
+        authProtected: !allowUnauthenticated,
+        authMode: authUser ? 'oauth2' : isApiKeyValid ? 'api-key' : 'unauthenticated',
+        authenticatedEmail: authUser?.email || null,
         defaultTarget:
+          authUser?.uid ||
           CONFIGURED_DASHBOARD_ID ||
           (sa ? `auto-uid (${DEFAULT_USER_EMAIL})` : DEFAULT_DASHBOARD_ID),
         timezone: 'America/Sao_Paulo',
@@ -2118,7 +2146,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
 
         try {
-          const textOutput = await executeTool(toolName, toolArgs);
+          const scopedArgs = authUser ? { ...toolArgs, userId: authUser.uid } : toolArgs;
+          const textOutput = await executeTool(toolName, scopedArgs);
           return sendResult({
             content: [
               {
@@ -2157,14 +2186,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       // 8. Leitura de recurso (resources/read)
       if (method === 'resources/read') {
         const uri = params?.uri;
+        const scopedResourceArgs = authUser ? { userId: authUser.uid } : {};
         if (uri === 'painel://routine') {
-          const text = await executeTool('get_study_routine', {});
+          const text = await executeTool('get_study_routine', scopedResourceArgs);
           return sendResult({
             contents: [{ uri, mimeType: 'text/markdown', text }],
           });
         }
         if (uri === 'painel://courses') {
-          const text = await executeTool('list_courses', {});
+          const text = await executeTool('list_courses', scopedResourceArgs);
           return sendResult({
             contents: [{ uri, mimeType: 'text/markdown', text }],
           });
