@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { User } from 'firebase/auth';
 import {
   AlertTriangle,
@@ -391,20 +391,20 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-sm md:text-base font-bold text-[#37352f] dark:text-[#f3f3f2] tracking-tight">
+              <h2 className="text-sm md:text-base font-bold text-on-surface tracking-tight">
                 Consultor IA · Prioridades & Lembretes
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60">
                 Gemini
               </span>
               {report && (
-                <span className="text-[11px] text-[#787774] dark:text-[#9b9a97]">
+                <span className="text-[11px] text-on-surface-variant">
                   {formatTimestampBadge(report)}
                 </span>
               )}
             </div>
             {!report && (
-              <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+              <p className="text-xs text-on-surface-variant mt-0.5">
                 {!isCloudHydrated
                   ? 'Sincronizando seus dados da nuvem...'
                   : `${pendingTasksCount} atividade(s) pendente(s)${
@@ -419,7 +419,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <span
             title="Atualização automática 3x ao dia: Manhã (05h), Tarde (12h) e Noite (18h)"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-white/80 dark:bg-[#252525] text-[11px] font-medium text-[#787774] dark:text-[#9b9a97] select-none"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant dark:border-[#333] bg-white/80 dark:bg-[#252525] text-[11px] font-medium text-on-surface-variant select-none"
           >
             {!isCloudHydrated ? (
               <>
@@ -443,7 +443,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
             <button
               type="button"
               onClick={() => setIsExpanded((prev) => !prev)}
-              className="p-1.5 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-white/80 dark:bg-[#252525] text-[#787774] hover:text-[#37352f] dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-lg border border-outline-variant dark:border-[#333] bg-white/80 dark:bg-[#252525] text-on-surface-variant hover:text-on-surface dark:hover:text-white transition-colors"
               title={isExpanded ? 'Recolher consultoria' : 'Expandir consultoria'}
             >
               {isExpanded ? (
@@ -483,8 +483,8 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
       {/* Conteúdo do relatório compacto */}
       {report && isExpanded && (
         <div className="space-y-3 pt-1">
-          <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-[#e9e9e8] dark:border-[#2f2f2f]">
-            <div className="text-sm font-bold text-[#37352f] dark:text-[#f3f3f2]">
+          <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-outline-variant">
+            <div className="text-sm font-bold text-on-surface">
               {report.headline}
             </div>
             <p className="text-xs text-[#5b5954] dark:text-[#b5b4b0] mt-1 leading-relaxed">
@@ -494,7 +494,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {/* Coluna 1: O que priorizar */}
-            <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-[#e9e9e8] dark:border-[#2f2f2f] space-y-2">
+            <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-outline-variant space-y-2">
               <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>O que Priorizar</span>
@@ -514,7 +514,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
                         onClick={() => {
                           if (cat.tab && onNavigateTab) onNavigateTab(cat.tab);
                         }}
-                        className={`p-2.5 rounded-lg border border-[#f0f0ee] dark:border-[#303030] bg-[#fcfbf9] dark:bg-[#1e1e1e] flex items-start gap-2.5 ${
+                        className={`p-2.5 rounded-lg border border-[#f0f0ee] dark:border-[#303030] bg-surface dark:bg-[#1e1e1e] flex items-start gap-2.5 ${
                           canNavigate
                             ? 'cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors'
                             : ''
@@ -525,7 +525,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
                         </span>
                         <div className="flex-1 min-w-0 space-y-1">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2] flex items-center gap-1.5">
+                            <span className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
                               <span
                                 className={`w-1.5 h-1.5 rounded-full shrink-0 ${getUrgencyDot(
                                   item.urgency
@@ -539,13 +539,13 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
                               >
                                 {tf.label}
                               </span>
-                              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-[#787774] dark:text-[#9b9a97] inline-flex items-center gap-1">
+                              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant inline-flex items-center gap-1">
                                 <CatIcon className="w-2.5 h-2.5" />
                                 {cat.label}
                               </span>
                             </div>
                           </div>
-                          <p className="text-[11px] text-[#787774] dark:text-[#9b9a97] leading-snug">
+                          <p className="text-[11px] text-on-surface-variant leading-snug">
                             {item.reason}
                           </p>
                         </div>
@@ -554,7 +554,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
                   })}
                 </div>
               ) : (
-                <p className="text-xs text-[#787774] dark:text-[#9b9a97]">
+                <p className="text-xs text-on-surface-variant">
                   Nenhuma prioridade imediata destacada.
                 </p>
               )}
@@ -562,7 +562,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
 
             {/* Coluna 2: Lembretes & Insight */}
             <div className="flex flex-col justify-between gap-3">
-              <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-[#e9e9e8] dark:border-[#2f2f2f] space-y-2 flex-1">
+              <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-outline-variant space-y-2 flex-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                   <Bell className="w-3.5 h-3.5" />
                   <span>Lembretes-Chave</span>
@@ -580,19 +580,19 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
                           onClick={() => {
                             if (cat.tab && onNavigateTab) onNavigateTab(cat.tab);
                           }}
-                          className={`p-2 rounded-lg border border-[#f0f0ee] dark:border-[#303030] bg-[#fcfbf9] dark:bg-[#1e1e1e] flex items-start justify-between gap-2 ${
+                          className={`p-2 rounded-lg border border-[#f0f0ee] dark:border-[#303030] bg-surface dark:bg-[#1e1e1e] flex items-start justify-between gap-2 ${
                             canNavigate
                               ? 'cursor-pointer hover:border-amber-300 dark:hover:border-amber-700 transition-colors'
                               : ''
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2] flex items-center gap-1.5">
-                              <CatIcon className="w-3 h-3 text-[#787774] shrink-0" />
+                            <div className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
+                              <CatIcon className="w-3 h-3 text-on-surface-variant shrink-0" />
                               <span className="truncate">{rem.title}</span>
                             </div>
                             {rem.detail && (
-                              <p className="text-[11px] text-[#787774] dark:text-[#9b9a97] mt-0.5">
+                              <p className="text-[11px] text-on-surface-variant mt-0.5">
                                 {rem.detail}
                               </p>
                             )}
@@ -605,7 +605,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
                     })}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#787774] dark:text-[#9b9a97]">
+                  <p className="text-xs text-on-surface-variant">
                     Nenhum alerta adicional para os próximos dias.
                   </p>
                 )}

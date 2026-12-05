@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   getStoredFirebaseConfig,
   saveStoredFirebaseConfig,
@@ -167,7 +167,7 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-lg shadow-2xl p-6 space-y-5">
+      <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-lg shadow-2xl p-6 space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -175,10 +175,10 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
               <Cloud className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-semibold text-base text-[#37352f] dark:text-[#f3f3f2]">
+              <h3 className="font-semibold text-base text-on-surface">
                 Sincronização com Google Firebase
               </h3>
-              <p className="text-xs text-[#787774] dark:text-[#9b9a97]">
+              <p className="text-xs text-on-surface-variant">
                 Guarde suas disciplinas, tarefas e revisões na nuvem do Google
               </p>
             </div>
@@ -206,9 +206,9 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
         )}
 
         {/* Main Connection State */}
-        <div className="p-4 bg-[#fcfbf9] dark:bg-[#252525] rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] space-y-3">
+        <div className="p-4 bg-surface dark:bg-[#252525] rounded-xl border border-outline-variant space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#787774] dark:text-[#9b9a97]">Estado do Firebase:</span>
+            <span className="text-xs font-medium text-on-surface-variant">Estado do Firebase:</span>
             <span
               className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                 currentUser
@@ -234,10 +234,10 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
                   </div>
                 )}
                 <div className="overflow-hidden">
-                  <div className="font-semibold text-xs text-[#37352f] dark:text-[#f3f3f2] truncate">
+                  <div className="font-semibold text-xs text-on-surface truncate">
                     {currentUser.displayName || 'Usuário Google'}
                   </div>
-                  <div className="text-[11px] text-[#787774] dark:text-[#9b9a97] truncate">{currentUser.email}</div>
+                  <div className="text-[11px] text-on-surface-variant truncate">{currentUser.email}</div>
                 </div>
               </div>
 
@@ -245,14 +245,14 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
                 <button
                   onClick={handleManualSync}
                   disabled={isSyncing}
-                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition-all shadow-sm disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium transition-all shadow-sm disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
                   <span>{isSyncing ? 'Sincronizando...' : 'Sincronizar Nuvem Agora'}</span>
                 </button>
                 <button
                   onClick={handleLogout}
-                  className="px-3 py-1.5 border border-[#e9e9e8] dark:border-[#333] hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-xs text-red-500 font-medium flex items-center gap-1"
+                  className="px-3 py-1.5 border border-outline-variant dark:border-[#333] hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-xs text-red-500 font-medium flex items-center gap-1"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sair</span>
@@ -264,13 +264,13 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
               {isConfigured ? (
                 <button
                   onClick={handleGoogleLogin}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-xl text-xs font-medium shadow-sm transition-all"
                 >
                   <LogIn className="w-4 h-4" />
                   <span>Entrar com Conta Google</span>
                 </button>
               ) : (
-                <p className="text-xs text-[#787774] dark:text-[#9b9a97]">
+                <p className="text-xs text-on-surface-variant">
                   Configure as credenciais do seu projeto Firebase abaixo para ativar a sincronização na nuvem com o Cloud Firestore.
                 </p>
               )}
@@ -279,9 +279,9 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
         </div>
 
         {/* Card: Automação de E-mail Diário (Vercel Cron) */}
-        <div className="p-4 bg-[#fcfbf9] dark:bg-[#252525] rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] space-y-2.5">
+        <div className="p-4 bg-surface dark:bg-[#252525] rounded-xl border border-outline-variant space-y-2.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-on-surface">
               <Mail className="w-4 h-4 text-blue-500" />
               <span>Resumo Diário por E-mail (Vercel Cron)</span>
             </div>
@@ -290,12 +290,12 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
             </span>
           </div>
 
-          <p className="text-[11px] text-[#787774] dark:text-[#9b9a97] leading-relaxed">
+          <p className="text-[11px] text-on-surface-variant leading-relaxed">
             Uma automação na Vercel verifica suas atividades, contas pessoais, compromissos, provas próximas e revisões do dia, e envia um relatório consolidado para <b>{currentUser?.email || 'nicolasplcoelho@gmail.com'}</b> — incluindo a <b>Consultoria IA (Gemini)</b> quando <code className="font-mono">GEMINI_API_KEY</code> estiver configurada na Vercel.
           </p>
 
           <div className="space-y-1 pt-1">
-            <label className="block text-[11px] font-medium text-[#787774] dark:text-[#9b9a97]">
+            <label className="block text-[11px] font-medium text-on-surface-variant">
               Chave API do Resend (opcional se configurada na Vercel):
             </label>
             <input
@@ -303,7 +303,7 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
               placeholder="re_123456789..."
               value={resendApiKey}
               onChange={(e) => setResendApiKey(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
+              className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
             />
           </div>
 
@@ -312,7 +312,7 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
             <button
               onClick={handleTriggerDailyDigest}
               disabled={isSendingDigest}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-all disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-all disabled:opacity-50"
             >
               <Send className={`w-3.5 h-3.5 ${isSendingDigest ? 'animate-pulse' : ''}`} />
               <span>{isSendingDigest ? 'Enviando...' : 'Testar Envio de E-mail'}</span>
@@ -332,72 +332,72 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
         </div>
 
         {isConfiguringKeys && (
-          <form onSubmit={handleSaveConfig} className="space-y-3 border-t border-[#e9e9e8] dark:border-[#2f2f2f] pt-4 text-xs">
+          <form onSubmit={handleSaveConfig} className="space-y-3 border-t border-outline-variant pt-4 text-xs">
             <div>
-              <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">API Key *</label>
+              <label className="block text-on-surface-variant mb-1 font-medium">API Key *</label>
               <input
                 type="text"
                 required
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="AIzaSy..."
-                className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Project ID *</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Project ID *</label>
                 <input
                   type="text"
                   required
                   value={projectId}
                   onChange={(e) => setProjectId(e.target.value)}
                   placeholder="painel-estudante-123"
-                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Auth Domain</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Auth Domain</label>
                 <input
                   type="text"
                   value={authDomain}
                   onChange={(e) => setAuthDomain(e.target.value)}
                   placeholder="projeto.firebaseapp.com"
-                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">App ID</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">App ID</label>
                 <input
                   type="text"
                   value={appId}
                   onChange={(e) => setAppId(e.target.value)}
                   placeholder="1:1234:web:..."
-                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Storage Bucket</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Storage Bucket</label>
                 <input
                   type="text"
                   value={storageBucket}
                   onChange={(e) => setStorageBucket(e.target.value)}
                   placeholder="app.appspot.com"
-                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Sender ID</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Sender ID</label>
                 <input
                   type="text"
                   value={messagingSenderId}
                   onChange={(e) => setMessagingSenderId(e.target.value)}
                   placeholder="123456789"
-                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
             </div>
@@ -406,7 +406,7 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
               <span className="text-[10px] text-[#9b9a97]">Você encontra esses dados no Console do Firebase → Configurações do Projeto.</span>
               <button
                 type="submit"
-                className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-all"
+                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-all"
               >
                 Salvar Chaves
               </button>
@@ -414,10 +414,10 @@ export const FirebaseModal: React.FC<FirebaseModalProps> = ({
           </form>
         )}
 
-        <div className="pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f] flex justify-end">
+        <div className="pt-2 border-t border-outline-variant flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[#37352f] dark:text-white rounded-lg text-xs font-medium"
+            className="px-4 py-2 bg-surface-container-low hover:bg-stone-200 dark:hover:bg-stone-700 text-on-surface rounded-lg text-xs font-medium"
           >
             Fechar
           </button>

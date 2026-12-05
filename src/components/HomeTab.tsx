@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { User } from 'firebase/auth';
 import {
   Course,
@@ -259,7 +259,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       case 'Leitura':
         return 'bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50';
       default:
-        return 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300 border border-stone-200 dark:border-stone-700';
+        return 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300 border border-outline-variant';
     }
   };
 
@@ -393,7 +393,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               <span className="p-1.5 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400">
                 <Clock className="w-4 h-4" />
               </span>
-              <h2 className="text-lg font-bold text-[#37352f] dark:text-[#f3f3f2] tracking-tight">
+              <h2 className="text-lg font-bold text-on-surface tracking-tight">
                 Principais Entregas de Hoje
               </h2>
               {todayDeliveries.length > 0 && (
@@ -402,14 +402,14 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+            <p className="text-xs text-on-surface-variant mt-0.5">
               Atividades e entregas acadêmicas com prazo previsto para o dia de hoje.
             </p>
           </div>
 
           <button
             onClick={() => handleOpenCreateTask('todo', todayStr)}
-            className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-all"
+            className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-all"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Nova Entrega</span>
@@ -488,7 +488,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   className={`p-4 rounded-xl border transition-all shadow-sm flex flex-col justify-between gap-3 ${
                     isDone
                       ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/40 opacity-75'
-                      : 'bg-white dark:bg-[#202020] border-[#e9e9e8] dark:border-[#2f2f2f] hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md'
+                      : 'bg-surface-container-lowest border-outline-variant hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md'
                   }`}
                 >
                   <div className="space-y-2">
@@ -525,7 +525,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                             status: isDone ? 'todo' : 'done',
                           })
                         }
-                        className="mt-0.5 text-[#787774] dark:text-[#9b9a97] hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
+                        className="mt-0.5 text-on-surface-variant hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
                         title={isDone ? 'Marcar como não concluída' : 'Marcar como entregue'}
                       >
                         {isDone ? (
@@ -538,15 +538,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                       <div className="flex-1 min-w-0">
                         <h4
                           onClick={() => handleOpenEditTask(task)}
-                          className={`text-sm font-semibold text-[#37352f] dark:text-[#f3f3f2] cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${
-                            isDone ? 'line-through text-[#787774] dark:text-[#9b9a97]' : ''
+                          className={`text-sm font-semibold text-on-surface cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${
+                            isDone ? 'line-through text-on-surface-variant' : ''
                           }`}
                           title="Clique para editar prazo ou descrição"
                         >
                           {task.name}
                         </h4>
                         {task.notes && (
-                          <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-1 line-clamp-2">
+                          <p className="text-xs text-on-surface-variant mt-1 line-clamp-2">
                             {task.notes}
                           </p>
                         )}
@@ -555,7 +555,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-[#f0f0ee] dark:border-[#2a2a2a] text-xs">
-                    <span className="text-[11px] text-[#787774] dark:text-[#9b9a97]">
+                    <span className="text-[11px] text-on-surface-variant">
                       Status:{' '}
                       <b className={isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
                         {task.status === 'done' ? 'Concluído' : task.status === 'in_progress' ? 'Em Andamento' : 'A Fazer'}
@@ -566,7 +566,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenEditTask(task)}
-                        className="p-1 rounded bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[#787774] hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                        className="p-1 rounded bg-surface-container-low hover:bg-stone-200 dark:hover:bg-stone-700 text-on-surface-variant hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         title="Editar atividade (prazo, descrição...)"
                       >
                         <Pencil className="w-3.5 h-3.5" />
@@ -578,7 +578,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                             status: task.status === 'todo' ? 'in_progress' : task.status === 'in_progress' ? 'done' : 'todo',
                           })
                         }
-                        className="px-2 py-0.5 text-[10px] rounded bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors font-medium text-[#37352f] dark:text-white"
+                        className="px-2 py-0.5 text-[10px] rounded bg-surface-container-low hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors font-medium text-on-surface"
                       >
                         {task.status === 'todo' ? 'Iniciar →' : task.status === 'in_progress' ? 'Concluir ✓' : 'Reabrir ↺'}
                       </button>
@@ -589,16 +589,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             })}
           </div>
         ) : (
-          <div className="bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-stone-50 dark:from-stone-900/60 dark:via-[#1e1e1e] dark:to-stone-900/40 p-5 rounded-2xl border border-blue-100 dark:border-[#2f2f2f] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-stone-50 dark:from-stone-900/60 dark:via-[#1e1e1e] dark:to-stone-900/40 p-5 rounded-2xl border border-blue-100 border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-[#37352f] dark:text-[#f3f3f2]">
+                <h4 className="text-sm font-semibold text-on-surface">
                   Nenhuma entrega urgente com prazo para hoje!
                 </h4>
-                <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+                <p className="text-xs text-on-surface-variant mt-0.5">
                   Excelente! Todas as suas tarefas de hoje estão em dia. Aproveite para adiantar as entregas da semana no quadro abaixo.
                 </p>
               </div>
@@ -606,7 +606,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
             <button
               onClick={() => handleOpenCreateTask('todo', todayStr)}
-              className="px-3.5 py-1.5 bg-white dark:bg-[#252525] hover:bg-stone-100 dark:hover:bg-stone-800 text-[#37352f] dark:text-white text-xs font-medium rounded-lg border border-[#e9e9e8] dark:border-[#333] transition-all shadow-sm shrink-0"
+              className="px-3.5 py-1.5 bg-surface-container-low hover:bg-stone-100 dark:hover:bg-stone-800 text-on-surface text-xs font-medium rounded-lg border border-outline-variant dark:border-[#333] transition-all shadow-sm shrink-0"
             >
               + Adicionar entrega para hoje
             </button>
@@ -635,18 +635,18 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               <span className="p-1.5 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
                 <CheckCircle2 className="w-4 h-4" />
               </span>
-              <h2 className="text-lg font-bold text-[#37352f] dark:text-[#f3f3f2] tracking-tight">
+              <h2 className="text-lg font-bold text-on-surface tracking-tight">
                 Quadro de Tarefas das Atividades
               </h2>
             </div>
-            <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+            <p className="text-xs text-on-surface-variant mt-0.5">
               Visualize e altere o status das atividades e entregas das disciplinas.
             </p>
           </div>
 
           {/* Course filter pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 max-w-full">
-            <span className="text-xs text-[#787774] dark:text-[#9b9a97] flex items-center gap-1 mr-1">
+            <span className="text-xs text-on-surface-variant flex items-center gap-1 mr-1">
               <Filter className="w-3 h-3" />
             </span>
             <button
@@ -654,7 +654,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all shrink-0 ${
                 selectedCourseFilter === 'all'
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-[#efeeea] dark:bg-[#262626] text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f]'
+                  : 'bg-[#efeeea] bg-surface-container-low text-on-surface-variant hover:text-on-surface'
               }`}
             >
               Todas ({tasks.length})
@@ -668,7 +668,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all shrink-0 flex items-center gap-1.5 ${
                     selectedCourseFilter === c.id
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-[#efeeea] dark:bg-[#262626] text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f]'
+                      : 'bg-[#efeeea] bg-surface-container-low text-on-surface-variant hover:text-on-surface'
                   }`}
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: c.color }} />
@@ -681,7 +681,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         </div>
 
         {/* Helpful Hint */}
-        <div className="flex items-center gap-2 text-[11px] text-[#787774] dark:text-[#9b9a97] bg-white/60 dark:bg-[#202020]/60 px-3 py-1.5 rounded-lg border border-[#e9e9e8] dark:border-[#2f2f2f] w-fit">
+        <div className="flex items-center gap-2 text-[11px] text-on-surface-variant bg-white/60 bg-surface-container-lowest/60 px-3 py-1.5 rounded-lg border border-outline-variant w-fit">
           <GripVertical className="w-3.5 h-3.5 text-blue-500" />
           <span>Arraste os cartões entre as colunas ou clique em um cartão para editar prazos e detalhes.</span>
         </div>
@@ -709,13 +709,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 className={`rounded-xl p-3.5 border transition-all flex flex-col min-h-[380px] ${
                   isOver
                     ? 'bg-blue-50/60 dark:bg-blue-950/20 border-blue-400 dark:border-blue-500 ring-2 ring-blue-400/20 shadow-md'
-                    : 'bg-[#f7f6f3]/80 dark:bg-[#1e1e1e] border-[#e9e9e8] dark:border-[#2f2f2f]'
+                    : 'bg-surface-container-low/80 dark:bg-[#1e1e1e] border-outline-variant'
                 }`}
               >
                 {/* Column Header */}
-                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#e9e9e8] dark:border-[#2f2f2f]">
+                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-outline-variant">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
                       {col.label}
                     </span>
                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${col.badgeColor}`}>
@@ -725,7 +725,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
                   <button
                     onClick={() => handleOpenCreateTask(col.id, todayStr)}
-                    className="p-1 rounded text-[#787774] hover:text-[#37352f] dark:hover:text-white hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                    className="p-1 rounded text-on-surface-variant hover:text-on-surface dark:hover:text-white hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
                     title={`Adicionar tarefa em ${col.label}`}
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -751,7 +751,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                         onDragEnd={handleDragEnd}
                         onClick={() => handleOpenEditTask(task)}
                         title="Clique para editar prazo ou descrição"
-                        className={`group bg-white dark:bg-[#252525] p-3 rounded-lg border border-[#e9e9e8] dark:border-[#333] hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md transition-all space-y-2 select-none cursor-pointer ${
+                        className={`group bg-surface-container-low p-3 rounded-lg border border-outline-variant dark:border-[#333] hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md transition-all space-y-2 select-none cursor-pointer ${
                           isDragging ? 'opacity-40 scale-[0.98] ring-2 ring-blue-500 shadow-none' : ''
                         }`}
                       >
@@ -777,17 +777,17 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                           <GripVertical className="w-3.5 h-3.5 text-stone-300 dark:text-stone-600 group-hover:text-stone-500 shrink-0 cursor-grab active:cursor-grabbing" />
                         </div>
 
-                        <h4 className="text-xs font-medium text-[#37352f] dark:text-[#f3f3f2] leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <h4 className="text-xs font-medium text-on-surface leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {task.name}
                         </h4>
 
                         {task.notes && (
-                          <p className="text-[11px] text-[#787774] dark:text-[#9b9a97] line-clamp-2">
+                          <p className="text-[11px] text-on-surface-variant line-clamp-2">
                             {task.notes}
                           </p>
                         )}
 
-                        <div className="flex items-center justify-between pt-1 text-[11px] text-[#787774] dark:text-[#9b9a97]">
+                        <div className="flex items-center justify-between pt-1 text-[11px] text-on-surface-variant">
                           <div
                             className={`flex items-center gap-1 ${
                               isLate
@@ -814,7 +814,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                                     status: col.id === 'done' ? 'in_progress' : 'todo',
                                   });
                                 }}
-                                className="p-1 text-[10px] bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded transition-colors"
+                                className="p-1 text-[10px] bg-surface-container-low hover:bg-stone-200 dark:hover:bg-stone-700 rounded transition-colors"
                                 title="Voltar etapa"
                               >
                                 <ArrowLeft className="w-3 h-3" />
@@ -830,7 +830,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                                     status: col.id === 'todo' ? 'in_progress' : 'done',
                                   });
                                 }}
-                                className="p-1 text-[10px] bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded transition-colors"
+                                className="p-1 text-[10px] bg-surface-container-low hover:bg-stone-200 dark:hover:bg-stone-700 rounded transition-colors"
                                 title="Avançar etapa"
                               >
                                 <ArrowRight className="w-3 h-3" />
@@ -874,7 +874,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   })}
 
                   {colTasks.length === 0 && (
-                    <div className="h-28 flex items-center justify-center text-xs text-[#787774] dark:text-[#666] border border-dashed border-[#e9e9e8] dark:border-[#333] rounded-lg">
+                    <div className="h-28 flex items-center justify-center text-xs text-on-surface-variant dark:text-[#666] border border-dashed border-outline-variant dark:border-[#333] rounded-lg">
                       Nenhuma tarefa nesta etapa
                     </div>
                   )}
@@ -895,24 +895,24 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               <span className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
                 <CalendarDays className="w-4 h-4" />
               </span>
-              <h2 className="text-lg font-bold text-[#37352f] dark:text-[#f3f3f2] tracking-tight">
+              <h2 className="text-lg font-bold text-on-surface tracking-tight">
                 Meu Calendário de Atividades
               </h2>
             </div>
-            <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+            <p className="text-xs text-on-surface-variant mt-0.5">
               Visualize seus prazos, entregas, provas e eventos acadêmicos diretamente no calendário.
             </p>
           </div>
 
           {/* Toggle between Interactive Grid vs Google Calendar Embed */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center bg-[#efeeea] dark:bg-[#202020] p-1 rounded-lg text-xs">
+            <div className="flex items-center bg-[#efeeea] bg-surface-container-lowest p-1 rounded-lg text-xs">
               <button
                 onClick={() => setCalendarViewMode('interactive')}
                 className={`px-3 py-1 rounded-md font-medium transition-all ${
                   calendarViewMode === 'interactive'
-                    ? 'bg-white dark:bg-[#2a2a2a] text-[#37352f] dark:text-white shadow-sm'
-                    : 'text-[#787774] dark:text-[#9b9a97]'
+                    ? 'bg-surface-container-low text-on-surface shadow-sm'
+                    : 'text-on-surface-variant'
                 }`}
               >
                 Calendário do Painel
@@ -921,8 +921,8 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 onClick={() => setCalendarViewMode('google')}
                 className={`px-3 py-1 rounded-md font-medium transition-all ${
                   calendarViewMode === 'google'
-                    ? 'bg-white dark:bg-[#2a2a2a] text-[#37352f] dark:text-white shadow-sm'
-                    : 'text-[#787774] dark:text-[#9b9a97]'
+                    ? 'bg-surface-container-low text-on-surface shadow-sm'
+                    : 'text-on-surface-variant'
                 }`}
               >
                 Google Calendar
@@ -932,7 +932,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             {onNavigateTab && (
               <button
                 onClick={() => onNavigateTab('calendar')}
-                className="p-1.5 rounded-lg border border-[#e9e9e8] dark:border-[#333] text-[#787774] hover:text-[#37352f] dark:hover:text-white text-xs flex items-center gap-1 transition-colors"
+                className="p-1.5 rounded-lg border border-outline-variant dark:border-[#333] text-on-surface-variant hover:text-on-surface dark:hover:text-white text-xs flex items-center gap-1 transition-colors"
                 title="Abrir aba completa do Google Calendar"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -945,11 +945,11 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           /* Interactive Academic Calendar + Selected Day Detail */
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Month Calendar Grid (2 cols) */}
-            <div className="lg:col-span-2 bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] p-5 shadow-sm space-y-4">
+            <div className="lg:col-span-2 bg-surface-container-lowest rounded-2xl border border-outline-variant p-5 shadow-sm space-y-4">
               {/* Header month switcher */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#e9e9e8] dark:border-[#2f2f2f]">
+              <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-sm md:text-base text-[#37352f] dark:text-[#f3f3f2]">
+                  <h3 className="font-semibold text-sm md:text-base text-on-surface">
                     {monthNames[month]} {year}
                   </h3>
                   <button
@@ -966,13 +966,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 <div className="flex items-center gap-1">
                   <button
                     onClick={handlePrevMonth}
-                    className="p-1.5 rounded-lg border border-[#e9e9e8] dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 text-[#787774] dark:text-[#9b9a97]"
+                    className="p-1.5 rounded-lg border border-outline-variant dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 text-on-surface-variant"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={handleNextMonth}
-                    className="p-1.5 rounded-lg border border-[#e9e9e8] dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 text-[#787774] dark:text-[#9b9a97]"
+                    className="p-1.5 rounded-lg border border-outline-variant dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 text-on-surface-variant"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -980,7 +980,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               </div>
 
               {/* Day headers */}
-              <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-[#787774] dark:text-[#9b9a97] uppercase">
+              <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-on-surface-variant uppercase">
                 <span>Dom</span>
                 <span>Seg</span>
                 <span>Ter</span>
@@ -1040,7 +1040,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                               ? 'bg-amber-500 text-white font-bold'
                               : isSelected
                               ? 'bg-blue-600 text-white'
-                              : 'text-[#37352f] dark:text-[#f3f3f2]'
+                              : 'text-on-surface'
                           }`}
                         >
                           {dayNum}
@@ -1105,7 +1105,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                         ))}
 
                         {totalCount > 3 && (
-                          <div className="text-[8px] text-[#787774] dark:text-[#9b9a97] px-1 font-semibold">
+                          <div className="text-[8px] text-on-surface-variant px-1 font-semibold">
                             +{totalCount - 3} mais
                           </div>
                         )}
@@ -1117,13 +1117,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             </div>
 
             {/* Selected Date Details Sidebar (1 col) */}
-            <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] p-4 space-y-4 shadow-sm flex flex-col justify-between">
+            <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant p-4 space-y-4 shadow-sm flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="pb-3 border-b border-[#e9e9e8] dark:border-[#2f2f2f]">
-                  <div className="text-[11px] font-semibold text-[#787774] dark:text-[#9b9a97] uppercase tracking-wider">
+                <div className="pb-3 border-b border-outline-variant">
+                  <div className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
                     Atividades do Dia Selecionado
                   </div>
-                  <div className="text-base font-bold text-[#37352f] dark:text-[#f3f3f2] mt-0.5 flex items-center justify-between">
+                  <div className="text-base font-bold text-on-surface mt-0.5 flex items-center justify-between">
                     <span>{formatDateBR(selectedCalendarDate)}</span>
                     {selectedCalendarDate === todayStr && (
                       <span className="text-[10px] px-2 py-0.5 bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 rounded-full font-medium">
@@ -1143,7 +1143,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                     {selectedDateClasses.map(({ course, time, room }, idx) => (
                       <div
                         key={`home-cls-${course.id}-${idx}`}
-                        className="p-2.5 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#faf9f6] dark:bg-[#252525] space-y-1"
+                        className="p-2.5 rounded-lg border border-outline-variant dark:border-[#333] bg-[#faf9f6] dark:bg-[#252525] space-y-1"
                       >
                         <div className="flex items-center justify-between">
                           <span
@@ -1157,10 +1157,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                             {time}
                           </span>
                         </div>
-                        <div className="text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2]">
+                        <div className="text-xs font-semibold text-on-surface">
                           {course.name}
                         </div>
-                        <div className="text-[11px] text-[#787774] dark:text-[#9b9a97] flex items-center justify-between pt-0.5">
+                        <div className="text-[11px] text-on-surface-variant flex items-center justify-between pt-0.5">
                           <span>Prof: {course.professor || 'Não informado'}</span>
                           {room && (
                             <span className="truncate flex items-center gap-1">
@@ -1197,7 +1197,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                             Prova
                           </span>
                         </div>
-                        <div className="text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2]">
+                        <div className="text-xs font-semibold text-on-surface">
                           {exam.name}
                         </div>
                         <a
@@ -1221,7 +1221,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 {/* 3. Tarefas & Entregas */}
                 {selectedDateTasks.length > 0 && (
                   <div className="space-y-2">
-                    <span className="text-[11px] font-semibold text-[#787774] dark:text-[#9b9a97] uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" />
                       <span>Entregas & Tarefas ({selectedDateTasks.length})</span>
                     </span>
@@ -1235,8 +1235,8 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                             key={t.id}
                             className={`p-2.5 rounded-lg border space-y-1.5 transition-all ${
                               isDone
-                                ? 'border-[#e9e9e8] dark:border-[#2f2f2f] bg-stone-50 dark:bg-[#1f1f1f] opacity-75'
-                                : 'border-[#e9e9e8] dark:border-[#333] bg-[#faf9f6] dark:bg-[#252525]'
+                                ? 'border-outline-variant bg-stone-50 dark:bg-[#1f1f1f] opacity-75'
+                                : 'border-outline-variant dark:border-[#333] bg-[#faf9f6] dark:bg-[#252525]'
                             }`}
                           >
                             <div className="flex items-center justify-between">
@@ -1244,15 +1244,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                                 {t.type}
                               </span>
                               {course && (
-                                <span className="text-[10px] font-mono font-bold text-[#787774] dark:text-[#9b9a97]">
+                                <span className="text-[10px] font-mono font-bold text-on-surface-variant">
                                   {course.code}
                                 </span>
                               )}
                             </div>
 
                             <div
-                              className={`text-xs font-medium text-[#37352f] dark:text-[#f3f3f2] ${
-                                isDone ? 'line-through text-[#787774]' : ''
+                              className={`text-xs font-medium text-on-surface ${
+                                isDone ? 'line-through text-on-surface-variant' : ''
                               }`}
                             >
                               {t.name}
@@ -1278,7 +1278,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[#787774] dark:text-[#9b9a97] hover:text-blue-600"
+                                className="text-on-surface-variant hover:text-blue-600"
                                 title="Criar evento no Google Calendar"
                               >
                                 <ExternalLink className="w-3 h-3" />
@@ -1309,7 +1309,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                             <span>Google Calendar</span>
                             {timeStr && <span>{timeStr}</span>}
                           </div>
-                          <div className="text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2]">
+                          <div className="text-xs font-semibold text-on-surface">
                             {ev.summary}
                           </div>
                           {ev.hangoutLink && (
@@ -1334,9 +1334,9 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   selectedDateExams.length === 0 &&
                   selectedDateTasks.length === 0 &&
                   selectedDateGoogleEvents.length === 0 && (
-                    <div className="py-8 text-center text-xs text-[#9b9a97] space-y-1.5 bg-[#f7f6f3]/50 dark:bg-[#1a1a1a]/50 rounded-xl p-4 border border-dashed border-[#e9e9e8] dark:border-[#333]">
+                    <div className="py-8 text-center text-xs text-[#9b9a97] space-y-1.5 bg-surface-container-low/50 dark:bg-[#1a1a1a]/50 rounded-xl p-4 border border-dashed border-outline-variant dark:border-[#333]">
                       <CalendarDays className="w-6 h-6 mx-auto opacity-40 text-stone-400" />
-                      <p className="font-medium text-[#787774] dark:text-[#9b9a97]">
+                      <p className="font-medium text-on-surface-variant">
                         Nenhuma atividade programada para este dia.
                       </p>
                       <p className="text-[11px] text-[#9b9a97]">
@@ -1349,7 +1349,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               {/* Quick Add for Selected Day */}
               <button
                 onClick={() => handleOpenCreateTask('todo', selectedCalendarDate)}
-                className="w-full py-2 px-3 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-[#37352f] dark:text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2 px-3 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-on-surface rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Adicionar atividade neste dia</span>
@@ -1358,7 +1358,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </div>
         ) : (
           /* Google Calendar Embed View */
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] shadow-sm overflow-hidden flex flex-col">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
             {cleanCalendarId ? (
               <div className="relative w-full h-[540px] bg-white">
                 <iframe
@@ -1373,16 +1373,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center mx-auto">
                   <CalendarIcon className="w-6 h-6" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#37352f] dark:text-[#f3f3f2]">
+                <h3 className="font-semibold text-sm text-on-surface">
                   Agenda do Google não configurada
                 </h3>
-                <p className="text-xs text-[#787774] dark:text-[#9b9a97] max-w-sm mx-auto">
+                <p className="text-xs text-on-surface-variant max-w-sm mx-auto">
                   Configure o seu e-mail do Google na aba do Google Calendar para ver sua agenda oficial sincronizada aqui.
                 </p>
                 {onNavigateTab && (
                   <button
                     onClick={() => onNavigateTab('calendar')}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-all inline-flex items-center gap-1.5"
+                    className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-all inline-flex items-center gap-1.5"
                   >
                     <span>Abrir Configuração da Agenda</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1399,9 +1399,9 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       {/* ======================================================== */}
       {isTaskModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-6">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-base text-[#37352f] dark:text-[#f3f3f2] flex items-center gap-2">
+              <h3 className="font-semibold text-base text-on-surface flex items-center gap-2">
                 {editingTask ? (
                   <>
                     <Pencil className="w-4 h-4 text-blue-600" />
@@ -1419,7 +1419,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   setIsTaskModalOpen(false);
                   setEditingTask(null);
                 }}
-                className="p-1 text-[#787774] hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors"
+                className="p-1 text-on-surface-variant hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1427,7 +1427,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
             <form onSubmit={handleSaveTask} className="space-y-4 text-xs md:text-sm">
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium text-xs">
+                <label className="block text-on-surface-variant mb-1 font-medium text-xs">
                   Nome da Atividade / Entrega *
                 </label>
                 <input
@@ -1436,22 +1436,22 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   placeholder="Ex: Entregar Relatório do Laboratório 2"
                   value={taskName}
                   onChange={(e) => setTaskName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium text-xs">
+                  <label className="block text-on-surface-variant mb-1 font-medium text-xs">
                     Disciplina
                   </label>
                   <select
                     value={taskCourseId}
                     onChange={(e) => setTaskCourseId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
                   >
                     {visibleCourses.map((c) => (
-                      <option key={c.id} value={c.id} className="dark:bg-[#202020]">
+                      <option key={c.id} value={c.id} className="bg-surface-container-lowest">
                         {c.code} - {c.name}
                       </option>
                     ))}
@@ -1459,48 +1459,48 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium text-xs">
+                  <label className="block text-on-surface-variant mb-1 font-medium text-xs">
                     Tipo
                   </label>
                   <select
                     value={taskType}
                     onChange={(e) => setTaskType(e.target.value as TaskType)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
                   >
-                    <option value="Trabalho" className="dark:bg-[#202020]">Trabalho</option>
-                    <option value="Prova" className="dark:bg-[#202020]">Prova</option>
-                    <option value="Exercício" className="dark:bg-[#202020]">Exercício</option>
-                    <option value="Leitura" className="dark:bg-[#202020]">Leitura</option>
-                    <option value="Outro" className="dark:bg-[#202020]">Outro</option>
+                    <option value="Trabalho" className="bg-surface-container-lowest">Trabalho</option>
+                    <option value="Prova" className="bg-surface-container-lowest">Prova</option>
+                    <option value="Exercício" className="bg-surface-container-lowest">Exercício</option>
+                    <option value="Leitura" className="bg-surface-container-lowest">Leitura</option>
+                    <option value="Outro" className="bg-surface-container-lowest">Outro</option>
                   </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium text-xs">
+                  <label className="block text-on-surface-variant mb-1 font-medium text-xs">
                     {editingTask ? 'Status' : 'Status Inicial'}
                   </label>
                   <select
                     value={taskStatus}
                     onChange={(e) => setTaskStatus(e.target.value as TaskStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
                   >
-                    <option value="todo" className="dark:bg-[#202020]">A Fazer</option>
-                    <option value="in_progress" className="dark:bg-[#202020]">Em Andamento</option>
-                    <option value="done" className="dark:bg-[#202020]">Concluído</option>
+                    <option value="todo" className="bg-surface-container-lowest">A Fazer</option>
+                    <option value="in_progress" className="bg-surface-container-lowest">Em Andamento</option>
+                    <option value="done" className="bg-surface-container-lowest">Concluído</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium text-xs">
+                  <label className="block text-on-surface-variant mb-1 font-medium text-xs">
                     Data de Entrega
                   </label>
                   <input
                     type="date"
                     value={taskDueDate}
                     onChange={(e) => setTaskDueDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
                   />
                 </div>
               </div>
@@ -1513,7 +1513,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               />
 
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium text-xs">
+                <label className="block text-on-surface-variant mb-1 font-medium text-xs">
                   Anotações / Instruções
                 </label>
                 <textarea
@@ -1521,7 +1521,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   placeholder="Instruções, links ou notas da entrega..."
                   value={taskNotes}
                   onChange={(e) => setTaskNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs"
                 />
               </div>
 
@@ -1538,7 +1538,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-colors"
+                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-colors"
                 >
                   {editingTask ? 'Salvar Alterações' : 'Salvar Atividade'}
                 </button>

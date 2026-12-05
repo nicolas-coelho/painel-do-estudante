@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { StudySession, Course, ReviewResult } from '../types';
 import { useNotification } from '../context/NotificationContext';
 import {
@@ -257,7 +257,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
       {/* ======================================================== */}
       {/* TIMER CARD PRINCIPAL                                     */}
       {/* ======================================================== */}
-      <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] p-6 md:p-8 shadow-sm text-center space-y-6 relative">
+      <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant p-6 md:p-8 shadow-sm text-center space-y-6 relative">
         {/* Botão de Configurações no canto superior */}
         <button
           onClick={() => setIsSettingsOpen(true)}
@@ -268,7 +268,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
         </button>
 
         {/* Seleção de Modos */}
-        <div className="inline-flex items-center gap-1.5 bg-[#efeeea] dark:bg-[#2a2a2a] p-1.5 rounded-2xl flex-wrap justify-center">
+        <div className="inline-flex items-center gap-1.5 bg-[#efeeea] bg-surface-container-low p-1.5 rounded-2xl flex-wrap justify-center">
           <button
             onClick={() => {
               const doSwitch = () => {
@@ -292,8 +292,8 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
             }}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               mode === 'pomodoro'
-                ? 'bg-white dark:bg-[#1f1f1f] text-emerald-600 dark:text-emerald-400 shadow-sm'
-                : 'text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f]'
+                ? 'bg-surface-container-lowest text-emerald-600 dark:text-emerald-400 shadow-sm'
+                : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
             <Brain className="w-3.5 h-3.5" />
@@ -323,8 +323,8 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
             }}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               mode === 'short_break'
-                ? 'bg-white dark:bg-[#1f1f1f] text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f]'
+                ? 'bg-surface-container-lowest text-blue-600 dark:text-blue-400 shadow-sm'
+                : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
             <Coffee className="w-3.5 h-3.5" />
@@ -354,8 +354,8 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
             }}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               mode === 'long_break'
-                ? 'bg-white dark:bg-[#1f1f1f] text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f]'
+                ? 'bg-surface-container-lowest text-indigo-600 dark:text-indigo-400 shadow-sm'
+                : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
             <Coffee className="w-3.5 h-3.5" />
@@ -365,13 +365,13 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
 
         {/* Display do Relógio Countdown */}
         <div className="py-2">
-          <div className="font-mono text-7xl md:text-8xl font-bold tracking-tight text-[#37352f] dark:text-[#f3f3f2] select-none">
+          <div className="font-mono text-7xl md:text-8xl font-bold tracking-tight text-on-surface select-none">
             {formatTime(timeLeft)}
           </div>
 
           {/* Painel de Horário de Início e Término em Tempo Real */}
           {startTime ? (
-            <div className="inline-flex items-center gap-4 mt-4 px-4 py-2 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-[#e9e9e8] dark:border-[#333] text-xs">
+            <div className="inline-flex items-center gap-4 mt-4 px-4 py-2 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-outline-variant dark:border-[#333] text-xs">
               <div className="flex items-center gap-1.5 text-stone-600 dark:text-stone-300">
                 <Clock className="w-3.5 h-3.5 text-blue-500" />
                 <span>Iniciado às: <b>{formatHourMinute(startTime)}</b></span>
@@ -387,7 +387,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
               </div>
             </div>
           ) : (
-            <div className="text-xs text-[#787774] dark:text-[#9b9a97] mt-3">
+            <div className="text-xs text-on-surface-variant mt-3">
               Clique em Iniciar para começar e registrar a hora de início automaticamente.
             </div>
           )}
@@ -418,7 +418,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
           {startTime && elapsedSeconds >= 30 && (
             <button
               onClick={handleFinishSession}
-              className="flex items-center gap-1.5 px-4 py-3 rounded-2xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all"
+              className="flex items-center gap-1.5 px-4 py-3 rounded-2xl text-xs font-semibold bg-primary hover:bg-primary-container text-on-primary shadow-sm transition-all"
               title="Finalizar agora e registrar tempo trabalhado até o momento"
             >
               <Check className="w-4 h-4" />
@@ -428,7 +428,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
 
           <button
             onClick={handleReset}
-            className="p-3 rounded-2xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[#787774] dark:text-[#9b9a97] transition-all"
+            className="p-3 rounded-2xl bg-surface-container-low hover:bg-stone-200 dark:hover:bg-stone-700 text-on-surface-variant transition-all"
             title="Reiniciar timer"
           >
             <RotateCcw className="w-4 h-4" />
@@ -436,16 +436,16 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
         </div>
 
         {/* Seleção Rápida de Atividade Vinculada */}
-        <div className="pt-5 border-t border-[#e9e9e8] dark:border-[#2f2f2f] text-left space-y-3">
+        <div className="pt-5 border-t border-outline-variant text-left space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">
+              <label className="block text-on-surface-variant mb-1 font-medium">
                 Vincular à Disciplina:
               </label>
               <select
                 value={selectedCourseId}
                 onChange={(e) => setSelectedCourseId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#1a1a1a] text-[#37352f] dark:text-white text-xs focus:ring-1 focus:ring-emerald-500"
+                className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 dark:bg-[#1a1a1a] text-on-surface text-xs focus:ring-1 focus:ring-emerald-500"
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -456,7 +456,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
             </div>
 
             <div>
-              <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">
+              <label className="block text-on-surface-variant mb-1 font-medium">
                 Assunto ou Atividade de Foco:
               </label>
               <input
@@ -464,7 +464,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                 placeholder="Ex: Resolução de Lista 2, Leitura cap. 4"
                 value={sessionTitle}
                 onChange={(e) => setSessionTitle(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#1a1a1a] text-[#37352f] dark:text-white text-xs focus:ring-1 focus:ring-emerald-500"
+                className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 dark:bg-[#1a1a1a] text-on-surface text-xs focus:ring-1 focus:ring-emerald-500"
               />
             </div>
           </div>
@@ -477,17 +477,17 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-bold text-base md:text-lg text-[#37352f] dark:text-[#f3f3f2]">
+            <h3 className="font-bold text-base md:text-lg text-on-surface">
               Histórico de Sessões de Estudo & Foco
             </h3>
-            <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+            <p className="text-xs text-on-surface-variant mt-0.5">
               Tempo total acumulado: <strong className="text-emerald-600 dark:text-emerald-400">{totalMinutes} minutos</strong> ({Math.round((totalMinutes / 60) * 10) / 10}h de dedicação)
             </p>
           </div>
 
           <button
             onClick={() => setIsManualModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-xs font-semibold text-[#37352f] dark:text-stone-200 transition-colors shadow-xs"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-xs font-semibold text-on-surface dark:text-stone-200 transition-colors shadow-xs"
           >
             <Plus className="w-4 h-4" />
             <span>Registrar Estudo Manual</span>
@@ -495,10 +495,10 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
         </div>
 
         {/* Tabela com Colunas de Horário (Início → Término) */}
-        <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] overflow-hidden shadow-xs">
+        <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f7f6f3] dark:bg-[#262626] border-b border-[#e9e9e8] dark:border-[#2f2f2f] text-[#787774] dark:text-[#9b9a97] uppercase font-bold text-[10px]">
+              <thead className="bg-surface-container-low border-b border-outline-variant text-on-surface-variant uppercase font-bold text-[10px]">
                 <tr>
                   <th className="px-4 py-3">Atividade / Tópico</th>
                   <th className="px-4 py-3">Disciplina</th>
@@ -514,11 +514,11 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                   const course = courses.find((c) => c.id === sess.courseId);
 
                   return (
-                    <tr key={sess.id} className="hover:bg-[#fcfbf9] dark:hover:bg-[#252525] transition-colors">
+                    <tr key={sess.id} className="hover:bg-surface dark:hover:bg-[#252525] transition-colors">
                       <td className="px-4 py-3">
-                        <div className="font-semibold text-[#37352f] dark:text-[#f3f3f2]">{sess.title}</div>
+                        <div className="font-semibold text-on-surface">{sess.title}</div>
                         {sess.notes && (
-                          <div className="text-[11px] text-[#787774] dark:text-[#9b9a97] mt-0.5 line-clamp-1">{sess.notes}</div>
+                          <div className="text-[11px] text-on-surface-variant mt-0.5 line-clamp-1">{sess.notes}</div>
                         )}
                       </td>
 
@@ -535,7 +535,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                         )}
                       </td>
 
-                      <td className="px-4 py-3 whitespace-nowrap text-[#787774] dark:text-[#9b9a97]">
+                      <td className="px-4 py-3 whitespace-nowrap text-on-surface-variant">
                         {sess.date.split('-').reverse().join('/')}
                       </td>
 
@@ -588,7 +588,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
 
                 {sessions.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-[#787774] dark:text-[#9b9a97]">
+                    <td colSpan={7} className="py-12 text-center text-on-surface-variant">
                       Nenhuma sessão registrada ainda. Inicie seu primeiro Pomodoro acima!
                     </td>
                   </tr>
@@ -604,9 +604,9 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
       {/* ======================================================== */}
       {isSettingsOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#202020] border border-[#e9e9e8] dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4 animate-fadeIn">
+          <div className="bg-surface-container-lowest border border-outline-variant dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4 animate-fadeIn">
             <div className="flex items-center justify-between pb-2 border-b border-[#f0efec] dark:border-[#2d2d2d]">
-              <h3 className="text-base font-bold text-[#37352f] dark:text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-on-surface flex items-center gap-2">
                 <Settings2 className="w-4 h-4 text-emerald-600" />
                 <span>Personalizar Minutos do Timer</span>
               </h3>
@@ -625,21 +625,21 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     onClick={() => handleSaveSettings(25, 5, 15)}
-                    className="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:border-emerald-500 text-center transition-all"
+                    className="p-2 rounded-xl border border-outline-variant hover:border-emerald-500 text-center transition-all"
                   >
                     <b className="block text-sm">25m / 5m</b>
                     <span className="text-[10px] text-stone-400">Clássico</span>
                   </button>
                   <button
                     onClick={() => handleSaveSettings(50, 10, 20)}
-                    className="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:border-emerald-500 text-center transition-all"
+                    className="p-2 rounded-xl border border-outline-variant hover:border-emerald-500 text-center transition-all"
                   >
                     <b className="block text-sm">50m / 10m</b>
                     <span className="text-[10px] text-stone-400">Deep Work</span>
                   </button>
                   <button
                     onClick={() => handleSaveSettings(45, 15, 30)}
-                    className="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:border-emerald-500 text-center transition-all"
+                    className="p-2 rounded-xl border border-outline-variant hover:border-emerald-500 text-center transition-all"
                   >
                     <b className="block text-sm">45m / 15m</b>
                     <span className="text-[10px] text-stone-400">Faculdade</span>
@@ -650,7 +650,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
               {/* Ajuste Fino Customizado */}
               <div className="space-y-3 pt-2">
                 <div>
-                  <label className="block font-semibold text-[#37352f] dark:text-stone-200 mb-1">
+                  <label className="block font-semibold text-on-surface dark:text-stone-200 mb-1">
                     Tempo de Foco (minutos):
                   </label>
                   <div className="flex items-center gap-2">
@@ -660,14 +660,14 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                       max={180}
                       value={focusMinutes}
                       onChange={(e) => setFocusMinutes(parseInt(e.target.value, 10) || 1)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-base font-bold text-center"
+                      className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-base font-bold text-center"
                     />
                     <span className="text-stone-400">min</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#37352f] dark:text-stone-200 mb-1">
+                  <label className="block font-semibold text-on-surface dark:text-stone-200 mb-1">
                     Pausa Curta (minutos):
                   </label>
                   <div className="flex items-center gap-2">
@@ -677,14 +677,14 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                       max={60}
                       value={shortBreakMinutes}
                       onChange={(e) => setShortBreakMinutes(parseInt(e.target.value, 10) || 1)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-base font-bold text-center"
+                      className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-base font-bold text-center"
                     />
                     <span className="text-stone-400">min</span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#37352f] dark:text-stone-200 mb-1">
+                  <label className="block font-semibold text-on-surface dark:text-stone-200 mb-1">
                     Pausa Longa (minutos):
                   </label>
                   <div className="flex items-center gap-2">
@@ -694,7 +694,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                       max={90}
                       value={longBreakMinutes}
                       onChange={(e) => setLongBreakMinutes(parseInt(e.target.value, 10) || 1)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-base font-bold text-center"
+                      className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-base font-bold text-center"
                     />
                     <span className="text-stone-400">min</span>
                   </div>
@@ -725,9 +725,9 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
       {/* ======================================================== */}
       {isManualModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#202020] border border-[#e9e9e8] dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4 animate-fadeIn">
+          <div className="bg-surface-container-lowest border border-outline-variant dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4 animate-fadeIn">
             <div className="flex items-center justify-between pb-2 border-b border-[#f0efec] dark:border-[#2d2d2d]">
-              <h3 className="text-base font-bold text-[#37352f] dark:text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-on-surface flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-600" />
                 <span>Registrar Sessão de Estudo</span>
               </h3>
@@ -741,7 +741,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
 
             <form onSubmit={handleSaveManualSession} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                <label className="block font-semibold text-on-surface-variant mb-1">
                   O que você estudou? *
                 </label>
                 <input
@@ -750,19 +750,19 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                   placeholder="Ex: Resolução da P1 de Cálculo"
                   value={manualTitle}
                   onChange={(e) => setManualTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-[#37352f] dark:text-white focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                  <label className="block font-semibold text-on-surface-variant mb-1">
                     Disciplina:
                   </label>
                   <select
                     value={manualCourseId}
                     onChange={(e) => setManualCourseId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-[#37352f] dark:text-white focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:ring-1 focus:ring-blue-500"
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -773,7 +773,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                  <label className="block font-semibold text-on-surface-variant mb-1">
                     Data:
                   </label>
                   <input
@@ -781,38 +781,38 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                     required
                     value={manualDate}
                     onChange={(e) => setManualDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-[#37352f] dark:text-white focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                  <label className="block font-semibold text-on-surface-variant mb-1">
                     Hora Início:
                   </label>
                   <input
                     type="time"
                     value={manualStartTime}
                     onChange={(e) => setManualStartTime(e.target.value)}
-                    className="w-full px-2 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-center"
+                    className="w-full px-2 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-center"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                  <label className="block font-semibold text-on-surface-variant mb-1">
                     Hora Fim:
                   </label>
                   <input
                     type="time"
                     value={manualEndTime}
                     onChange={(e) => setManualEndTime(e.target.value)}
-                    className="w-full px-2 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-center"
+                    className="w-full px-2 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-center"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                  <label className="block font-semibold text-on-surface-variant mb-1">
                     Duração:
                   </label>
                   <div className="flex items-center gap-1">
@@ -821,7 +821,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                       min={1}
                       value={manualDuration}
                       onChange={(e) => setManualDuration(e.target.value)}
-                      className="w-full px-2 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-center"
+                      className="w-full px-2 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-center"
                     />
                     <span className="text-[10px] text-stone-400">min</span>
                   </div>
@@ -829,7 +829,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
               </div>
 
               <div>
-                <label className="block font-semibold text-[#787774] dark:text-[#9b9a97] mb-1">
+                <label className="block font-semibold text-on-surface-variant mb-1">
                   Anotações da sessão:
                 </label>
                 <textarea
@@ -837,7 +837,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                   placeholder="Conceitos revisados, dúvidas que surgiram..."
                   value={manualNotes}
                   onChange={(e) => setManualNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-stone-50 dark:bg-[#191919] text-[#37352f] dark:text-white focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
@@ -851,7 +851,7 @@ export const PomodoroTimerTab: React.FC<PomodoroTimerTabProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-semibold shadow-xs"
                 >
                   Salvar Sessão
                 </button>

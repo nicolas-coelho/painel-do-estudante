@@ -48,9 +48,10 @@ import { useNotification } from './context/NotificationContext';
 export const App: React.FC = () => {
   const { showToast } = useNotification();
 
-  // Theme state
+  // Theme state (dark-first Cobalto & Lavanda)
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    return localStorage.getItem('study_dashboard_dark') === 'true';
+    const saved = localStorage.getItem('study_dashboard_dark');
+    return saved === null ? true : saved === 'true';
   });
 
   // Apply dark mode class to html element
@@ -898,11 +899,13 @@ export const App: React.FC = () => {
   // Tela de Carregamento enquanto valida a sessão Firebase
   if (authLoading) {
     return (
-      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed]">
-        <div className="w-16 h-16 bg-white dark:bg-[#202020] border border-[#e9e9e8] dark:border-[#333333] rounded-2xl shadow-sm flex items-center justify-center text-3xl mb-4 select-none animate-pulse">
-          📚
+      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-surface text-on-surface font-body">
+        <div className="w-16 h-16 bg-primary-soft border border-outline-variant rounded-lg flex items-center justify-center mb-4 select-none animate-pulse">
+          <span className="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">
+            auto_stories
+          </span>
         </div>
-        <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -920,16 +923,20 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fcfbf9] dark:bg-[#191919] text-[#37352f] dark:text-[#d4d4d4] transition-colors pb-16">
-      {/* Notion Header Banner */}
+    <div className="min-h-screen bg-surface text-on-surface font-body transition-colors pb-16 flex flex-col">
+      {/* Shared App Shell Header */}
       <Header
         darkMode={darkMode}
         setDarkMode={setDarkMode}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
         stats={{
           activeCourses: activeCoursesCount,
           pendingTasks: pendingTasksCount,
           dueReviews: dueReviewsCount,
           studiedMinutesToday,
+          notesCount: notes.length,
+          personalCount: personalBills.filter((b) => b.status !== 'paid').length + personalAppointments.length,
         }}
         onExportData={handleExportData}
         onImportData={handleImportData}
@@ -939,10 +946,10 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 md:px-8 xl:px-10 mt-6">
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 md:px-page-margin py-gutter-xl">
         {isShowingMockTemplate && !restoreBannerDismissed && (
-          <div className="mb-5 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-            <div className="text-xs md:text-sm text-amber-900 dark:text-amber-200">
+          <div className="mb-6 p-4 rounded-lg bg-warning-container border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-body-md text-on-warning-container">
               <strong className="font-semibold">Seus dados originais estão salvos na nuvem!</strong>{' '}
               A atualização multi-usuário criou uma conta nova vazia para o seu UID com dados de exemplo. Clique ao lado para restaurar suas disciplinas, tarefas e contas.
             </div>
@@ -950,51 +957,19 @@ export const App: React.FC = () => {
               <button
                 onClick={handleRestoreFromPrincipal}
                 disabled={isRestoringPrincipal}
-                className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors shadow-xs"
+                className="px-4 py-2 rounded-full bg-primary hover:bg-primary-container disabled:opacity-50 text-on-primary font-label text-label-lg transition-colors"
               >
                 {isRestoringPrincipal ? 'Restaurando...' : 'Restaurar Meus Dados'}
               </button>
               <button
                 onClick={() => setRestoreBannerDismissed(true)}
-                className="px-2 py-1.5 text-xs text-amber-700 dark:text-amber-300 hover:underline"
+                className="px-3 py-2 font-label text-label-sm text-on-warning-container hover:underline"
               >
                 Dispensar
               </button>
             </div>
           </div>
         )}
-        {/* Navigation Tabs Bar */}
-        <div className="flex items-center gap-1.5 md:gap-2 border-b border-[#e9e9e8] dark:border-[#2f2f2f] mb-6 overflow-x-auto pb-1 text-xs md:text-sm">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-3.5 md:px-4 py-2.5 md:py-3 rounded-t-lg font-medium transition-all shrink-0 border-b-2 whitespace-nowrap ${
-                  isActive
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400 bg-white/80 dark:bg-[#202020] shadow-sm font-semibold'
-                    : 'border-transparent text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f] dark:hover:text-white hover:bg-stone-100/60 dark:hover:bg-stone-800/60'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{tab.label}</span>
-                {tab.count !== undefined && (
-                  <span
-                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                      tab.highlight
-                        ? 'bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300'
-                        : 'bg-[#efeeea] dark:bg-[#2d2d2d] text-[#787774] dark:text-[#9b9a97]'
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
 
         {/* Tab Views */}
         {activeTab === 'home' && (

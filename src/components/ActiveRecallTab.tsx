@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { StudyTopic, Course, ExerciseAttempt } from '../types';
 import { useNotification } from '../context/NotificationContext';
 import { formatDateBR } from '../dateUtils';
@@ -260,7 +260,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
   return (
     <div className="space-y-6">
       {/* Notion Cover Header */}
-      <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] p-5 shadow-sm space-y-4">
+      <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant p-5 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl shadow-xs">
@@ -268,14 +268,14 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-bold text-lg md:text-xl text-[#37352f] dark:text-[#f3f3f2]">
+                <h2 className="font-bold text-lg md:text-xl text-on-surface">
                   Recuperação Ativa & Maestria por Exercícios
                 </h2>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 font-semibold font-mono">
                   Ciclo Semanal Espaçado
                 </span>
               </div>
-              <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+              <p className="text-xs text-on-surface-variant mt-0.5">
                 Resolva listas de exercícios por assunto. Atingir a meta de excelência avança a fase de retenção no semestre.
               </p>
             </div>
@@ -283,12 +283,12 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
           {/* Meta Global de Excelência Chip */}
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#f7f6f3] dark:bg-[#262626] border border-[#e9e9e8] dark:border-[#333] flex items-center gap-2.5">
+            <div className="p-2 rounded-xl bg-surface-container-low border border-outline-variant dark:border-[#333] flex items-center gap-2.5">
               <div className="p-1.5 bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 rounded-lg">
                 <Target className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
                   Meta de Excelência
                 </div>
                 {isEditingTarget ? (
@@ -299,7 +299,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                       max={100}
                       value={tempTarget}
                       onChange={(e) => setTempTarget(Number(e.target.value))}
-                      className="w-14 px-1.5 py-0.5 text-xs font-bold font-mono rounded border border-purple-500 bg-white dark:bg-[#1a1a1a] text-[#37352f] dark:text-white"
+                      className="w-14 px-1.5 py-0.5 text-xs font-bold font-mono rounded border border-purple-500 bg-surface-container-lowest text-on-surface"
                     />
                     <span className="text-xs font-bold">%</span>
                     <button
@@ -311,7 +311,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     </button>
                     <button
                       onClick={() => setIsEditingTarget(false)}
-                      className="p-1 hover:bg-stone-200 dark:hover:bg-stone-700 rounded text-xs cursor-pointer text-[#787774]"
+                      className="p-1 hover:bg-stone-200 dark:hover:bg-stone-700 rounded text-xs cursor-pointer text-on-surface-variant"
                       title="Cancelar"
                     >
                       <X className="w-3 h-3" />
@@ -346,13 +346,13 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
         {/* Semester Analytics Banner */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
           {/* Card 1: Aproveitamento Global */}
-          <div className="p-3.5 rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] bg-[#faf9f6] dark:bg-[#252525] space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#787774] dark:text-[#9b9a97]">
+          <div className="p-3.5 rounded-xl border border-outline-variant bg-[#faf9f6] dark:bg-[#252525] space-y-2">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
               <span className="font-semibold">Aproveitamento Global</span>
               <TrendingUp className="w-3.5 h-3.5 text-blue-500" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold font-mono text-[#37352f] dark:text-[#f3f3f2]">
+              <span className="text-xl font-bold font-mono text-on-surface">
                 {globalScore.toFixed(1)}%
               </span>
               <span
@@ -377,31 +377,31 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
           </div>
 
           {/* Card 2: Total de Exercícios */}
-          <div className="p-3.5 rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] bg-[#faf9f6] dark:bg-[#252525] space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#787774] dark:text-[#9b9a97]">
+          <div className="p-3.5 rounded-xl border border-outline-variant bg-[#faf9f6] dark:bg-[#252525] space-y-1">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
               <span className="font-semibold">Exercícios Resolvidos</span>
               <FileText className="w-3.5 h-3.5 text-purple-500" />
             </div>
-            <div className="text-xl font-bold font-mono text-[#37352f] dark:text-[#f3f3f2] pt-1">
+            <div className="text-xl font-bold font-mono text-on-surface pt-1">
               {totalExercisesDone}{' '}
-              <span className="text-xs font-normal text-[#787774] dark:text-[#9b9a97]">
+              <span className="text-xs font-normal text-on-surface-variant">
                 ({totalExercisesCorrect} corretos)
               </span>
             </div>
-            <div className="text-[11px] text-[#787774] dark:text-[#9b9a97]">
+            <div className="text-[11px] text-on-surface-variant">
               Em {allAttempts.length} listas realizadas no semestre
             </div>
           </div>
 
           {/* Card 3: Assuntos Dominados */}
-          <div className="p-3.5 rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] bg-[#faf9f6] dark:bg-[#252525] space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#787774] dark:text-[#9b9a97]">
+          <div className="p-3.5 rounded-xl border border-outline-variant bg-[#faf9f6] dark:bg-[#252525] space-y-1">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
               <span className="font-semibold">Assuntos Dominados</span>
               <Award className="w-3.5 h-3.5 text-amber-500" />
             </div>
-            <div className="text-xl font-bold font-mono text-[#37352f] dark:text-[#f3f3f2] pt-1">
+            <div className="text-xl font-bold font-mono text-on-surface pt-1">
               {masteredTopicsCount}{' '}
-              <span className="text-xs font-normal text-[#787774] dark:text-[#9b9a97]">
+              <span className="text-xs font-normal text-on-surface-variant">
                 de {topics.length} assuntos
               </span>
             </div>
@@ -413,18 +413,18 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
           </div>
 
           {/* Card 4: Pendentes Esta Semana */}
-          <div className="p-3.5 rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] bg-[#faf9f6] dark:bg-[#252525] space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#787774] dark:text-[#9b9a97]">
+          <div className="p-3.5 rounded-xl border border-outline-variant bg-[#faf9f6] dark:bg-[#252525] space-y-1">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
               <span className="font-semibold">Listas para Esta Semana</span>
               <Calendar className="w-3.5 h-3.5 text-rose-500" />
             </div>
-            <div className="text-xl font-bold font-mono text-[#37352f] dark:text-[#f3f3f2] pt-1">
+            <div className="text-xl font-bold font-mono text-on-surface pt-1">
               <span className={dueTopicsCount > 0 ? 'text-rose-600 dark:text-rose-400' : ''}>
                 {dueTopicsCount}
               </span>{' '}
-              <span className="text-xs font-normal text-[#787774] dark:text-[#9b9a97]">pendentes</span>
+              <span className="text-xs font-normal text-on-surface-variant">pendentes</span>
             </div>
-            <div className="text-[11px] text-[#787774] dark:text-[#9b9a97]">
+            <div className="text-[11px] text-on-surface-variant">
               {dueTopicsCount > 0
                 ? 'Assuntos aguardando resolução de lista'
                 : 'Todas as listas em dia! Parabéns!'}
@@ -436,11 +436,11 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       {/* Regra de Repetição Explicativa Notion-style */}
       <div className="p-4 bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200/80 dark:border-purple-900/40 rounded-xl flex items-start gap-3">
         <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
-        <div className="text-xs text-[#37352f] dark:text-[#d4d4d4] space-y-1">
+        <div className="text-xs text-on-surface space-y-1">
           <p className="font-semibold text-purple-900 dark:text-purple-300">
             Como funciona a progressão semanal por excelência ({excellenceTarget}%):
           </p>
-          <p className="text-[#787774] dark:text-[#9b9a97] leading-relaxed">
+          <p className="text-on-surface-variant leading-relaxed">
             Ao resolver uma lista de exercícios, se você acertar <strong>{excellenceTarget}% ou mais</strong>, o assunto é aprovado e avança de fase:{' '}
             <span className="font-semibold text-purple-700 dark:text-purple-300">Fase 1 (+7 dias) ➔ Fase 2 (+14 dias) ➔ Fase 3 (+28 dias) ➔ Dominado</span>.{' '}
             Se o aproveitamento for menor que {excellenceTarget}%, o assunto fica com status de{' '}
@@ -458,7 +458,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               selectedCourseId === 'all'
                 ? 'bg-[#37352f] text-white dark:bg-white dark:text-[#202020] shadow-sm'
-                : 'bg-white dark:bg-[#202020] border border-[#e9e9e8] dark:border-[#333] text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f]'
+                : 'bg-surface-container-lowest border border-outline-variant dark:border-[#333] text-on-surface-variant hover:text-on-surface'
             }`}
           >
             Todas ({topics.length})
@@ -473,7 +473,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                   isSelected
                     ? 'shadow-sm border-transparent text-white'
-                    : 'bg-white dark:bg-[#202020] border-[#e9e9e8] dark:border-[#333] text-[#787774] dark:text-[#9b9a97]'
+                    : 'bg-surface-container-lowest border-outline-variant dark:border-[#333] text-on-surface-variant'
                 }`}
                 style={isSelected ? { backgroundColor: c.color } : {}}
               >
@@ -497,17 +497,17 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               placeholder="Buscar assunto..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-white dark:bg-[#202020] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-surface-container-lowest text-on-surface focus:outline-none focus:border-purple-500"
             />
           </div>
 
-          <div className="flex items-center gap-1 bg-[#efeeea] dark:bg-[#2a2a2a] p-1 rounded-lg text-xs">
+          <div className="flex items-center gap-1 bg-[#efeeea] bg-surface-container-low p-1 rounded-lg text-xs">
             <button
               onClick={() => setStatusFilter('all')}
               className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                 statusFilter === 'all'
-                  ? 'bg-white dark:bg-[#1f1f1f] text-[#37352f] dark:text-white shadow-sm'
-                  : 'text-[#787774] dark:text-[#9b9a97]'
+                  ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                  : 'text-on-surface-variant'
               }`}
             >
               Todos
@@ -516,8 +516,8 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               onClick={() => setStatusFilter('due')}
               className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                 statusFilter === 'due'
-                  ? 'bg-white dark:bg-[#1f1f1f] text-rose-600 dark:text-rose-400 shadow-sm font-semibold'
-                  : 'text-[#787774] dark:text-[#9b9a97]'
+                  ? 'bg-surface-container-lowest text-rose-600 dark:text-rose-400 shadow-sm font-semibold'
+                  : 'text-on-surface-variant'
               }`}
             >
               Para Fazer ({dueTopicsCount})
@@ -526,8 +526,8 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               onClick={() => setStatusFilter('needs_reinforcement')}
               className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                 statusFilter === 'needs_reinforcement'
-                  ? 'bg-white dark:bg-[#1f1f1f] text-amber-600 dark:text-amber-400 shadow-sm font-semibold'
-                  : 'text-[#787774] dark:text-[#9b9a97]'
+                  ? 'bg-surface-container-lowest text-amber-600 dark:text-amber-400 shadow-sm font-semibold'
+                  : 'text-on-surface-variant'
               }`}
             >
               Reforço
@@ -536,7 +536,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
           <button
             onClick={() => setIsImportSyllabusOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-[#e9e9e8] dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 text-[#37352f] dark:text-[#ececed] text-xs font-medium rounded-lg transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 text-on-surface text-xs font-medium rounded-lg transition-all cursor-pointer"
             title="Importar tópicos diretamente da ementa das disciplinas"
           >
             <BookOpen className="w-3.5 h-3.5 text-indigo-500" />
@@ -546,10 +546,10 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       </div>
 
       {/* Main Subjects Table / Cards */}
-      <div className="bg-white dark:bg-[#202020] rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] overflow-hidden shadow-sm">
+      <div className="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#f7f6f3] dark:bg-[#262626] border-b border-[#e9e9e8] dark:border-[#2f2f2f] text-[#787774] dark:text-[#9b9a97] uppercase font-bold text-[10px]">
+            <thead className="bg-surface-container-low border-b border-outline-variant text-on-surface-variant uppercase font-bold text-[10px]">
               <tr>
                 <th className="px-4 py-3">Assunto da Disciplina</th>
                 <th className="px-4 py-3">Disciplina</th>
@@ -570,14 +570,14 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                 return (
                   <tr
                     key={topic.id}
-                    className="hover:bg-[#fcfbf9] dark:hover:bg-[#252525] transition-colors group"
+                    className="hover:bg-surface dark:hover:bg-[#252525] transition-colors group"
                   >
                     {/* Assunto */}
                     <td className="px-4 py-3.5 max-w-xs md:max-w-md">
-                      <div className="font-semibold text-sm text-[#37352f] dark:text-[#f3f3f2]">
+                      <div className="font-semibold text-sm text-on-surface">
                         {topic.name}
                       </div>
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-[#787774] dark:text-[#9b9a97]">
+                      <div className="flex items-center gap-2 mt-1 text-[11px] text-on-surface-variant">
                         <span>{topic.attempts?.length || 0} listas resolvidas</span>
                         {topic.question && (
                           <button
@@ -657,7 +657,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                               {lastAttempt.passed ? 'Aprovado' : 'Reforço'}
                             </span>
                           </div>
-                          <div className="text-[10px] text-[#787774] dark:text-[#9b9a97]">
+                          <div className="text-[10px] text-on-surface-variant">
                             {lastAttempt.correctExercises} de {lastAttempt.totalExercises} questões
                           </div>
                         </div>
@@ -675,7 +675,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                           className={`inline-flex items-center gap-1.5 font-medium ${
                             isDue
                               ? 'text-rose-600 dark:text-rose-400 font-bold'
-                              : 'text-[#37352f] dark:text-[#ececed]'
+                              : 'text-on-surface'
                           }`}
                         >
                           <Calendar className="w-3.5 h-3.5" />
@@ -687,7 +687,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                           )}
                         </span>
                         {topic.lastReviewDate && (
-                          <div className="text-[10px] text-[#787774] dark:text-[#9b9a97]">
+                          <div className="text-[10px] text-on-surface-variant">
                             Última: {formatDateBR(topic.lastReviewDate)}
                           </div>
                         )}
@@ -742,7 +742,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
               {filteredTopics.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#787774] dark:text-[#9b9a97]">
+                  <td colSpan={6} className="py-12 text-center text-on-surface-variant">
                     <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-emerald-500 opacity-60" />
                     <p className="text-sm font-medium">Nenhum assunto encontrado para este filtro.</p>
                     <p className="text-xs text-[#9b9a97] mt-1">
@@ -759,24 +759,24 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       {/* MODAL: Registrar Lista de Exercícios */}
       {topicToRegisterList && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-[#e9e9e8] dark:border-[#2f2f2f] pb-3">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-300 rounded-lg">
                   <Target className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-[#37352f] dark:text-[#f3f3f2]">
+                  <h3 className="font-bold text-base text-on-surface">
                     Registrar Lista de Exercícios
                   </h3>
-                  <p className="text-xs text-[#787774] dark:text-[#9b9a97] truncate max-w-xs">
+                  <p className="text-xs text-on-surface-variant truncate max-w-xs">
                     {topicToRegisterList.name}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setTopicToRegisterList(null)}
-                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-[#787774] cursor-pointer"
+                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-on-surface-variant cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -784,7 +784,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
             <form onSubmit={handleSubmitExerciseList} className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                <label className="block text-on-surface-variant mb-1 font-semibold">
                   Título / Identificação da Lista *
                 </label>
                 <input
@@ -793,13 +793,13 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                   placeholder="Ex: Lista 2 - Fixação de Herança, Simulado P1"
                   value={listTitle}
                   onChange={(e) => setListTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                  <label className="block text-on-surface-variant mb-1 font-semibold">
                     Data da Resolução
                   </label>
                   <input
@@ -807,12 +807,12 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     required
                     value={listDate}
                     onChange={(e) => setListDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                  <label className="block text-on-surface-variant mb-1 font-semibold">
                     Total de Exercícios *
                   </label>
                   <input
@@ -822,12 +822,12 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     required
                     value={totalExercises}
                     onChange={(e) => setTotalExercises(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                  <label className="block text-on-surface-variant mb-1 font-semibold">
                     Exercícios Acertados *
                   </label>
                   <input
@@ -837,7 +837,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     required
                     value={correctExercises}
                     onChange={(e) => setCorrectExercises(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
@@ -879,7 +879,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               )}
 
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                <label className="block text-on-surface-variant mb-1 font-semibold">
                   Anotações / Dúvidas e Erros (Opcional)
                 </label>
                 <textarea
@@ -887,15 +887,15 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                   placeholder="Ex: Errei a questão 4 por erro de conta de sinal; revisar polimorfismo dinâmico."
                   value={listNotes}
                   onChange={(e) => setListNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500 resize-none"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500 resize-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant">
                 <button
                   type="button"
                   onClick={() => setTopicToRegisterList(null)}
-                  className="px-4 py-2 border border-[#e9e9e8] dark:border-[#333] rounded-lg text-xs font-medium hover:bg-stone-50 dark:hover:bg-stone-800 cursor-pointer"
+                  className="px-4 py-2 border border-outline-variant dark:border-[#333] rounded-lg text-xs font-medium hover:bg-stone-50 dark:hover:bg-stone-800 cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -914,22 +914,22 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       {/* MODAL: Histórico de Listas do Assunto */}
       {topicForHistory && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-[#e9e9e8] dark:border-[#2f2f2f] pb-3">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-3">
               <div className="flex items-center gap-2">
                 <History className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                 <div>
-                  <h3 className="font-bold text-base text-[#37352f] dark:text-[#f3f3f2]">
+                  <h3 className="font-bold text-base text-on-surface">
                     Histórico de Listas de Exercícios
                   </h3>
-                  <p className="text-xs text-[#787774] dark:text-[#9b9a97] truncate max-w-xs">
+                  <p className="text-xs text-on-surface-variant truncate max-w-xs">
                     {topicForHistory.name}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setTopicForHistory(null)}
-                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-[#787774] cursor-pointer"
+                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-on-surface-variant cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -940,11 +940,11 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                 topicForHistory.attempts.map((att, idx) => (
                   <div
                     key={att.id}
-                    className="p-3.5 rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] bg-[#fcfbf9] dark:bg-[#252525] space-y-1.5"
+                    className="p-3.5 rounded-xl border border-outline-variant bg-surface dark:bg-[#252525] space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#37352f] dark:text-[#f3f3f2]">
+                        <span className="text-xs font-bold text-on-surface">
                           #{idx + 1} {att.listTitle}
                         </span>
                         <span
@@ -962,7 +962,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-[#787774] dark:text-[#9b9a97]">
+                    <div className="flex items-center justify-between text-xs text-on-surface-variant">
                       <span>{formatDateBR(att.date)}</span>
                       <span>
                         {att.correctExercises} acertos / {att.totalExercises} questões
@@ -970,7 +970,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     </div>
 
                     {att.notes && (
-                      <div className="text-xs mt-1 p-2 bg-stone-100 dark:bg-stone-800/60 rounded text-[#37352f] dark:text-[#ececed] italic">
+                      <div className="text-xs mt-1 p-2 bg-surface-container-low/60 rounded text-on-surface italic">
                         "{att.notes}"
                       </div>
                     )}
@@ -983,7 +983,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               )}
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f]">
+            <div className="flex justify-end pt-2 border-t border-outline-variant">
               <button
                 onClick={() => setTopicForHistory(null)}
                 className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-medium cursor-pointer"
@@ -998,23 +998,23 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       {/* MODAL: Importar da Ementa (Syllabus) das Disciplinas */}
       {isImportSyllabusOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-lg shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-[#e9e9e8] dark:border-[#2f2f2f] pb-3">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-lg shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-3">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="font-bold text-base text-[#37352f] dark:text-[#f3f3f2]">
+                <h3 className="font-bold text-base text-on-surface">
                   Puxar Assuntos da Ementa das Disciplinas
                 </h3>
               </div>
               <button
                 onClick={() => setIsImportSyllabusOpen(false)}
-                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-[#787774] cursor-pointer"
+                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-on-surface-variant cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#787774] dark:text-[#9b9a97]">
+            <p className="text-xs text-on-surface-variant">
               Adicione tópicos das ementas cadastradas em suas matérias diretamente como assuntos de recuperação ativa:
             </p>
 
@@ -1025,7 +1025,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
                 return (
                   <div key={course.id} className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#37352f] dark:text-[#f3f3f2]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-on-surface">
                       <span
                         className="w-2.5 h-2.5 rounded-full"
                         style={{ backgroundColor: course.color }}
@@ -1035,7 +1035,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 pl-4 border-l-2 border-stone-200 dark:border-stone-800">
+                    <div className="space-y-1.5 pl-4 border-l-2 border-outline-variant">
                       {syllabusItems.map((item) => {
                         const alreadyAdded = topics.some(
                           (t) =>
@@ -1046,9 +1046,9 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                         return (
                           <div
                             key={item.id}
-                            className="flex items-center justify-between gap-2 p-2 bg-[#fcfbf9] dark:bg-[#252525] rounded-lg border border-[#e9e9e8] dark:border-[#333] text-xs"
+                            className="flex items-center justify-between gap-2 p-2 bg-surface dark:bg-[#252525] rounded-lg border border-outline-variant dark:border-[#333] text-xs"
                           >
-                            <span className="truncate flex-1 font-medium text-[#37352f] dark:text-[#ececed]">
+                            <span className="truncate flex-1 font-medium text-on-surface">
                               {item.title}
                             </span>
                             {alreadyAdded ? (
@@ -1072,7 +1072,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               })}
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f]">
+            <div className="flex justify-end pt-2 border-t border-outline-variant">
               <button
                 onClick={() => setIsImportSyllabusOpen(false)}
                 className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-medium cursor-pointer"
@@ -1087,14 +1087,14 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       {/* MODAL: Novo Assunto Manual */}
       {isAddTopicModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-[#e9e9e8] dark:border-[#2f2f2f] pb-3">
-              <h3 className="font-bold text-base text-[#37352f] dark:text-[#f3f3f2]">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h3 className="font-bold text-base text-on-surface">
                 Novo Assunto de Estudo
               </h3>
               <button
                 onClick={() => setIsAddTopicModalOpen(false)}
-                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-[#787774] cursor-pointer"
+                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-on-surface-variant cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1102,7 +1102,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
             <form onSubmit={handleCreateTopic} className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                <label className="block text-on-surface-variant mb-1 font-semibold">
                   Nome do Assunto *
                 </label>
                 <input
@@ -1111,29 +1111,29 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                   placeholder="Ex: Polimorfismo e Classes Abstratas, Integrais por Partes"
                   value={newTopicName}
                   onChange={(e) => setNewTopicName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-semibold">
+                <label className="block text-on-surface-variant mb-1 font-semibold">
                   Disciplina Associada *
                 </label>
                 <select
                   value={newTopicCourseId}
                   onChange={(e) => setNewTopicCourseId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500 cursor-pointer"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500 cursor-pointer"
                 >
                   {visibleCourses.map((c) => (
-                    <option key={c.id} value={c.id} className="dark:bg-[#202020]">
+                    <option key={c.id} value={c.id} className="bg-surface-container-lowest">
                       {c.code} - {c.name}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div className="pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f] space-y-3">
-                <div className="flex items-center gap-1.5 text-[#787774] dark:text-[#9b9a97] font-semibold text-[11px]">
+              <div className="pt-2 border-t border-outline-variant space-y-3">
+                <div className="flex items-center gap-1.5 text-on-surface-variant font-semibold text-[11px]">
                   <Brain className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                   <span>Pergunta Teórica / Flashcard (Opcional)</span>
                 </div>
@@ -1144,7 +1144,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     placeholder="Pergunta para testar o conceito mentalmente..."
                     value={newTopicQuestion}
                     onChange={(e) => setNewTopicQuestion(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500 resize-none"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500 resize-none"
                   />
                 </div>
 
@@ -1154,16 +1154,16 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                     placeholder="Resposta ou resumo teórico..."
                     value={newTopicAnswer}
                     onChange={(e) => setNewTopicAnswer(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-[#fbfbfa] dark:bg-[#191919] text-[#37352f] dark:text-[#ececed] focus:outline-none focus:border-purple-500 resize-none"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-surface text-on-surface focus:outline-none focus:border-purple-500 resize-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant">
                 <button
                   type="button"
                   onClick={() => setIsAddTopicModalOpen(false)}
-                  className="px-4 py-2 border border-[#e9e9e8] dark:border-[#333] rounded-lg text-xs font-medium hover:bg-stone-50 dark:hover:bg-stone-800 cursor-pointer"
+                  className="px-4 py-2 border border-outline-variant dark:border-[#333] rounded-lg text-xs font-medium hover:bg-stone-50 dark:hover:bg-stone-800 cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -1182,17 +1182,17 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
       {/* MODAL: Flashcard Teórico Rápido */}
       {topicForFlashcard && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-2xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-[#e9e9e8] dark:border-[#2f2f2f] pb-3">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-3">
               <div className="flex items-center gap-2">
                 <Brain className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                <h3 className="font-bold text-sm text-[#37352f] dark:text-[#f3f3f2]">
+                <h3 className="font-bold text-sm text-on-surface">
                   {topicForFlashcard.name}
                 </h3>
               </div>
               <button
                 onClick={() => setTopicForFlashcard(null)}
-                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-[#787774] cursor-pointer"
+                className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg text-on-surface-variant cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1200,10 +1200,10 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
 
             <div className="space-y-3">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#787774] dark:text-[#9b9a97]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
                   Pergunta:
                 </span>
-                <div className="text-sm font-medium mt-1 p-3 bg-[#fcfbf9] dark:bg-[#262626] rounded-xl border border-[#e9e9e8] dark:border-[#333]">
+                <div className="text-sm font-medium mt-1 p-3 bg-surface bg-surface-container-low rounded-xl border border-outline-variant dark:border-[#333]">
                   {topicForFlashcard.question}
                 </div>
               </div>
@@ -1213,14 +1213,14 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                     Resposta Teórica:
                   </span>
-                  <div className="text-xs mt-1 p-3 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-900/40 text-[#37352f] dark:text-[#f3f3f2] leading-relaxed">
+                  <div className="text-xs mt-1 p-3 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-900/40 text-on-surface leading-relaxed">
                     {topicForFlashcard.answer || 'Nenhuma resposta cadastrada.'}
                   </div>
                 </div>
               ) : (
                 <button
                   onClick={() => setShowFlashcardAnswer(true)}
-                  className="w-full py-2.5 bg-[#f7f6f3] dark:bg-[#282828] hover:bg-purple-50 dark:hover:bg-purple-950/30 text-purple-600 dark:text-purple-400 font-medium text-xs rounded-xl border border-dashed border-purple-300 dark:border-purple-800 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full py-2.5 bg-surface-container-low dark:bg-[#282828] hover:bg-purple-50 dark:hover:bg-purple-950/30 text-purple-600 dark:text-purple-400 font-medium text-xs rounded-xl border border-dashed border-purple-300 dark:border-purple-800 flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Eye className="w-4 h-4" />
                   <span>Revelar Resposta</span>
@@ -1228,7 +1228,7 @@ export const ActiveRecallTab: React.FC<ActiveRecallTabProps> = ({
               )}
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-[#e9e9e8] dark:border-[#2f2f2f]">
+            <div className="flex justify-end pt-2 border-t border-outline-variant">
               <button
                 onClick={() => setTopicForFlashcard(null)}
                 className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-medium cursor-pointer"

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { LayoutGrid, X } from 'lucide-react';
 import { PriorityLevel } from '../types';
 import { getQuadrantConfig, getTaskQuadrant } from '../priorityUtils';
@@ -31,9 +31,9 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
   };
 
   return (
-    <div className="rounded-xl border border-[#e9e9e8] dark:border-[#333] bg-[#faf9f6] dark:bg-[#1a1a1a] p-3 space-y-2.5">
+    <div className="rounded-xl border border-outline-variant dark:border-[#333] bg-[#faf9f6] dark:bg-[#1a1a1a] p-3 space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2] flex items-center gap-1.5">
+        <span className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
           <LayoutGrid className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
           <span>Priorização (Matriz de Eisenhower)</span>
         </span>
@@ -44,7 +44,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
               onChangeUrgency('');
               onChangeImportance('');
             }}
-            className="text-[11px] text-[#787774] hover:text-[#37352f] dark:text-[#9b9a97] dark:hover:text-white inline-flex items-center gap-0.5 transition-colors"
+            className="text-[11px] text-on-surface-variant hover:text-on-surface text-on-surface-variant dark:hover:text-white inline-flex items-center gap-0.5 transition-colors"
           >
             <X className="w-3 h-3" />
             <span>Limpar</span>
@@ -55,7 +55,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {/* Urgência */}
         <div className="space-y-1">
-          <span className="block text-[11px] font-medium text-[#787774] dark:text-[#9b9a97]">
+          <span className="block text-[11px] font-medium text-on-surface-variant">
             Urgência
           </span>
           <div className="grid grid-cols-2 gap-1.5">
@@ -65,7 +65,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
               className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
                 urgency === 'high'
                   ? 'bg-red-600 text-white border-red-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-[#37352f] dark:text-[#d4d4d4] border-[#e9e9e8] dark:border-[#333] hover:border-red-300 dark:hover:border-red-800'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-red-300 dark:hover:border-red-800'
               }`}
             >
               Urgente
@@ -76,7 +76,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
               className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
                 urgency === 'low'
                   ? 'bg-stone-700 dark:bg-stone-600 text-white border-stone-700 dark:border-stone-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-[#37352f] dark:text-[#d4d4d4] border-[#e9e9e8] dark:border-[#333] hover:border-stone-400 dark:hover:border-stone-600'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-stone-400 dark:hover:border-stone-600'
               }`}
             >
               Não Urgente
@@ -86,7 +86,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
 
         {/* Importância */}
         <div className="space-y-1">
-          <span className="block text-[11px] font-medium text-[#787774] dark:text-[#9b9a97]">
+          <span className="block text-[11px] font-medium text-on-surface-variant">
             Importância
           </span>
           <div className="grid grid-cols-2 gap-1.5">
@@ -96,7 +96,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
               className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
                 importance === 'high'
                   ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-[#37352f] dark:text-[#d4d4d4] border-[#e9e9e8] dark:border-[#333] hover:border-blue-300 dark:hover:border-blue-800'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-blue-300 dark:hover:border-blue-800'
               }`}
             >
               Importante
@@ -107,7 +107,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
               className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
                 importance === 'low'
                   ? 'bg-stone-700 dark:bg-stone-600 text-white border-stone-700 dark:border-stone-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-[#37352f] dark:text-[#d4d4d4] border-[#e9e9e8] dark:border-[#333] hover:border-stone-400 dark:hover:border-stone-600'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-stone-400 dark:hover:border-stone-600'
               }`}
             >
               Não Importante
@@ -131,7 +131,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
               : 'Preencha também Importância para posicionar na matriz.'}
           </span>
         ) : (
-          <span className="text-[#787774] dark:text-[#9b9a97]">
+          <span className="text-on-surface-variant">
             Opcional — sem classificação até preencher ambos os campos.
           </span>
         )}

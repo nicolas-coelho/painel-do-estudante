@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { NotebookNote } from '../types';
 import { useNotification } from '../context/NotificationContext';
 import { formatDateBR } from '../dateUtils';
@@ -58,19 +58,19 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
       {/* Search and Action Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#787774] dark:text-[#9b9a97] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Buscar por título, tag ou conteúdo..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent text-xs focus:outline-none focus:border-blue-500"
+            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent text-xs focus:outline-none focus:border-blue-500"
           />
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg shadow-sm transition-all"
+          className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg shadow-sm transition-all"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Anotação</span>
@@ -82,13 +82,13 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
         {filteredNotes.map((note) => (
           <div
             key={note.id}
-            className="group bg-white dark:bg-[#202020] rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] hover:border-blue-400 dark:hover:border-blue-500/50 p-4 shadow-sm transition-all flex flex-col justify-between"
+            className="group bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/50 p-4 shadow-sm transition-all flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">📝</span>
-                  <h4 className="font-semibold text-sm text-[#37352f] dark:text-[#f3f3f2]">
+                  <h4 className="font-semibold text-sm text-on-surface">
                     {note.title}
                   </h4>
                 </div>
@@ -112,7 +112,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                 </button>
               </div>
 
-              <p className="text-xs text-[#787774] dark:text-[#9b9a97] whitespace-pre-line line-clamp-4 leading-relaxed font-sans">
+              <p className="text-xs text-on-surface-variant whitespace-pre-line line-clamp-4 leading-relaxed font-sans">
                 {note.content}
               </p>
             </div>
@@ -122,7 +122,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                 {note.tags.map((t, i) => (
                   <span
                     key={i}
-                    className="px-2 py-0.5 rounded-full bg-[#f2f1ee] dark:bg-[#2a2a2a] text-[#787774] dark:text-[#9b9a97] text-[10px]"
+                    className="px-2 py-0.5 rounded-full bg-[#f2f1ee] bg-surface-container-low text-on-surface-variant text-[10px]"
                   >
                     #{t}
                   </span>
@@ -134,7 +134,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
         ))}
 
         {filteredNotes.length === 0 && (
-          <div className="col-span-full py-12 text-center text-[#787774] dark:text-[#9b9a97]">
+          <div className="col-span-full py-12 text-center text-on-surface-variant">
             <FileText className="w-10 h-10 mx-auto mb-2 opacity-40" />
             <p className="text-sm">Nenhuma nota encontrada.</p>
           </div>
@@ -144,7 +144,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
       {/* Modal Add Note */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#202020] rounded-xl border border-[#e9e9e8] dark:border-[#2f2f2f] w-full max-w-lg shadow-2xl p-6">
+          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant w-full max-w-lg shadow-2xl p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-lg">Nova Anotação de Estudo</h3>
               <button onClick={() => setIsModalOpen(false)} className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded">
@@ -154,36 +154,36 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs md:text-sm">
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Título *</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Título *</label>
                 <input
                   type="text"
                   required
                   placeholder="Ex: Resumo de Álgebra Linear ou Links Úteis"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Tags (separadas por vírgula)</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Tags (separadas por vírgula)</label>
                 <input
                   type="text"
                   placeholder="Ex: Prova, Resumo, Algoritmos"
                   value={tagsInput}
                   onChange={(e) => setTagsInput(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[#787774] dark:text-[#9b9a97] mb-1 font-medium">Conteúdo</label>
+                <label className="block text-on-surface-variant mb-1 font-medium">Conteúdo</label>
                 <textarea
                   rows={6}
                   placeholder="Escreva suas anotações, fórmulas, dicas ou referências..."
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#e9e9e8] dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -197,7 +197,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow"
+                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow"
                 >
                   Salvar Nota
                 </button>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   Calendar as CalendarIcon,
@@ -59,7 +59,7 @@ const getTypeBadge = (t: TaskType) => {
     case 'Leitura':
       return 'bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50';
     default:
-      return 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300 border border-stone-200 dark:border-stone-700';
+      return 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300 border border-outline-variant';
   }
 };
 
@@ -195,7 +195,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
             ? 'text-red-600 dark:text-red-400 font-semibold'
             : isDueToday
             ? 'text-amber-600 dark:text-amber-400 font-semibold'
-            : 'text-[#787774] dark:text-[#9b9a97]'
+            : 'text-on-surface-variant'
         }`}
       >
         <CalendarIcon className="w-2.5 h-2.5" />
@@ -214,35 +214,35 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
             <span className="p-1.5 rounded-lg bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">
               <LayoutGrid className="w-4 h-4" />
             </span>
-            <h2 className="text-lg font-bold text-[#37352f] dark:text-[#f3f3f2] tracking-tight">
+            <h2 className="text-lg font-bold text-on-surface tracking-tight">
               Matriz de Priorização
             </h2>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-900/50">
               Eisenhower
             </span>
           </div>
-          <p className="text-xs text-[#787774] dark:text-[#9b9a97] mt-0.5">
+          <p className="text-xs text-on-surface-variant mt-0.5">
             Classifique suas atividades por Urgência e Importância para priorizar o que fazer primeiro.
           </p>
         </div>
 
         {/* Controles à direita */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-white dark:bg-[#202020] border border-[#e9e9e8] dark:border-[#2f2f2f] rounded-lg px-2.5 py-1.5">
-            <Filter className="w-3.5 h-3.5 text-[#787774] dark:text-[#9b9a97] shrink-0" />
+          <div className="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5">
+            <Filter className="w-3.5 h-3.5 text-on-surface-variant shrink-0" />
             <select
               value={selectedCourseFilter}
               onChange={(e) => setSelectedCourseFilter(e.target.value)}
               aria-label="Filtrar matriz por disciplina"
-              className="bg-transparent text-xs font-medium text-[#37352f] dark:text-[#f3f3f2] focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-medium text-on-surface focus:outline-none cursor-pointer"
             >
-              <option value="all" className="dark:bg-[#202020]">
+              <option value="all" className="bg-surface-container-lowest">
                 Todas as disciplinas ({tasks.length})
               </option>
               {visibleCourses.map((c) => {
                 const count = tasks.filter((t) => t.courseId === c.id).length;
                 return (
-                  <option key={c.id} value={c.id} className="dark:bg-[#202020]">
+                  <option key={c.id} value={c.id} className="bg-surface-container-lowest">
                     {c.code} - {c.name} ({count})
                   </option>
                 );
@@ -256,7 +256,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
               showCompleted
                 ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                : 'bg-white dark:bg-[#202020] border-[#e9e9e8] dark:border-[#2f2f2f] text-[#787774] dark:text-[#9b9a97] hover:text-[#37352f] dark:hover:text-white'
+                : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface dark:hover:text-white'
             }`}
           >
             {showCompleted ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -305,11 +305,11 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                     <h3 className={`text-sm font-bold ${cfg.accentClass}`}>
                       {cfg.title}
                     </h3>
-                    <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-white/80 dark:bg-[#252525] text-[#37352f] dark:text-[#d4d4d4] border border-black/5 dark:border-white/10">
+                    <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-white/80 dark:bg-[#252525] text-on-surface border border-black/5 dark:border-white/10">
                       {quadrantTasks.length}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-[#787774] dark:text-[#9b9a97]">
+                  <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-on-surface-variant">
                     <span className="font-semibold">{cfg.subtitle}</span>
                     <span className="opacity-50">•</span>
                     <span>{cfg.description}</span>
@@ -319,7 +319,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                 <button
                   type="button"
                   onClick={() => onCreateTaskInQuadrant(cfg.urgency, cfg.importance)}
-                  className="p-1.5 rounded-lg bg-white/80 dark:bg-[#252525] border border-black/5 dark:border-white/10 text-[#787774] hover:text-[#37352f] dark:hover:text-white hover:shadow-xs transition-all shrink-0"
+                  className="p-1.5 rounded-lg bg-white/80 dark:bg-[#252525] border border-black/5 dark:border-white/10 text-on-surface-variant hover:text-on-surface dark:hover:text-white hover:shadow-xs transition-all shrink-0"
                   title={`Nova atividade em ${cfg.shortLabel}`}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                       onDragEnd={handleDragEnd}
                       onClick={() => onEditTask(task)}
                       title="Clique para editar ou arraste para outro quadrante"
-                      className={`group bg-white dark:bg-[#252525] p-2.5 rounded-xl border border-[#e9e9e8] dark:border-[#333] hover:border-blue-400 dark:hover:border-blue-500/60 hover:shadow-sm transition-all cursor-pointer select-none ${
+                      className={`group bg-surface-container-low p-2.5 rounded-xl border border-outline-variant dark:border-[#333] hover:border-blue-400 dark:hover:border-blue-500/60 hover:shadow-sm transition-all cursor-pointer select-none ${
                         isDone ? 'opacity-70' : ''
                       } ${isDragging ? 'opacity-40 scale-[0.98] ring-2 ring-blue-500' : ''}`}
                     >
@@ -357,7 +357,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                               status: isDone ? 'todo' : 'done',
                             });
                           }}
-                          className="mt-0.5 text-[#787774] dark:text-[#9b9a97] hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
+                          className="mt-0.5 text-on-surface-variant hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
                           title={isDone ? 'Reabrir atividade' : 'Marcar como concluída'}
                         >
                           {isDone ? (
@@ -370,8 +370,8 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                         <div className="flex-1 min-w-0 space-y-1.5">
                           <div className="flex items-start justify-between gap-2">
                             <h4
-                              className={`text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2] leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors ${
-                                isDone ? 'line-through text-[#787774] dark:text-[#9b9a97]' : ''
+                              className={`text-xs font-semibold text-on-surface leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors ${
+                                isDone ? 'line-through text-on-surface-variant' : ''
                               }`}
                             >
                               {task.name}
@@ -413,13 +413,13 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                                   )
                                 }
                                 aria-label={`Mover prioridade de ${task.name}`}
-                                className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-[#37352f] dark:text-[#d4d4d4] border border-[#e9e9e8] dark:border-[#333] focus:outline-none focus:border-blue-500 cursor-pointer"
+                                className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface border border-outline-variant dark:border-[#333] focus:outline-none focus:border-blue-500 cursor-pointer"
                               >
-                                <option value="do_now" className="dark:bg-[#202020]">Q1</option>
-                                <option value="schedule" className="dark:bg-[#202020]">Q2</option>
-                                <option value="delegate" className="dark:bg-[#202020]">Q3</option>
-                                <option value="eliminate" className="dark:bg-[#202020]">Q4</option>
-                                <option value="" className="dark:bg-[#202020]">Sem classif.</option>
+                                <option value="do_now" className="bg-surface-container-lowest">Q1</option>
+                                <option value="schedule" className="bg-surface-container-lowest">Q2</option>
+                                <option value="delegate" className="bg-surface-container-lowest">Q3</option>
+                                <option value="eliminate" className="bg-surface-container-lowest">Q4</option>
+                                <option value="" className="bg-surface-container-lowest">Sem classif.</option>
                               </select>
                               <button
                                 type="button"
@@ -441,11 +441,11 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                 })}
 
                 {quadrantTasks.length === 0 && (
-                  <div className="h-32 flex flex-col items-center justify-center text-center px-3 border border-dashed border-black/10 dark:border-white/10 rounded-xl bg-white/40 dark:bg-[#191919]/30">
-                    <span className="text-xs font-medium text-[#787774] dark:text-[#9b9a97]">
+                  <div className="h-32 flex flex-col items-center justify-center text-center px-3 border border-dashed border-black/10 dark:border-white/10 rounded-xl bg-white/40 bg-surface/30">
+                    <span className="text-xs font-medium text-on-surface-variant">
                       Nenhuma atividade neste quadrante
                     </span>
-                    <span className="text-[11px] text-[#9b9a97] dark:text-[#787774] mt-0.5">
+                    <span className="text-[11px] text-[#9b9a97] dark:text-on-surface-variant mt-0.5">
                       Arraste uma atividade para cá ou clique em +
                     </span>
                   </div>
@@ -461,12 +461,12 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
         <div className="rounded-2xl border border-dashed border-[#d8d7d3] dark:border-[#383838] bg-[#faf9f6]/80 dark:bg-[#1d1d1d]/80 p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-[#787774] dark:text-[#9b9a97] shrink-0" />
+              <HelpCircle className="w-4 h-4 text-on-surface-variant shrink-0" />
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#37352f] dark:text-[#f3f3f2]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
                   Atividades sem classificação ({unclassifiedTasks.length})
                 </h3>
-                <p className="text-[11px] text-[#787774] dark:text-[#9b9a97]">
+                <p className="text-[11px] text-on-surface-variant">
                   Arraste para um dos quadrantes acima ou escolha uma prioridade com 1 clique:
                 </p>
               </div>
@@ -495,7 +495,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                   draggable
                   onDragStart={(e) => handleDragStart(e, task.id)}
                   onDragEnd={handleDragEnd}
-                  className={`group bg-white dark:bg-[#252525] p-3 rounded-xl border border-[#e9e9e8] dark:border-[#333] hover:border-blue-400 dark:hover:border-blue-500/60 shadow-xs transition-all space-y-2 select-none ${
+                  className={`group bg-surface-container-low p-3 rounded-xl border border-outline-variant dark:border-[#333] hover:border-blue-400 dark:hover:border-blue-500/60 shadow-xs transition-all space-y-2 select-none ${
                     isDone ? 'opacity-70' : ''
                   } ${isDragging ? 'opacity-40 scale-[0.98] ring-2 ring-blue-500' : ''}`}
                 >
@@ -505,8 +505,8 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                       <button
                         type="button"
                         onClick={() => onEditTask(task)}
-                        className={`text-left text-xs font-semibold text-[#37352f] dark:text-[#f3f3f2] hover:text-blue-600 dark:hover:text-blue-400 transition-colors leading-snug ${
-                          isDone ? 'line-through text-[#787774] dark:text-[#9b9a97]' : ''
+                        className={`text-left text-xs font-semibold text-on-surface hover:text-blue-600 dark:hover:text-blue-400 transition-colors leading-snug ${
+                          isDone ? 'line-through text-on-surface-variant' : ''
                         }`}
                       >
                         {task.name}
