@@ -31,7 +31,7 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
   };
 
   return (
-    <div className="rounded-xl border border-outline-variant dark:border-[#333] bg-[#faf9f6] dark:bg-[#1a1a1a] p-3 space-y-2.5">
+    <div className="rounded-xl border border-outline-variant border-outline-variant bg-[#faf9f6] dark:bg-[#1a1a1a] p-3 space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
           <LayoutGrid className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -62,10 +62,10 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
             <button
               type="button"
               onClick={() => toggleUrgency('high')}
-              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
+              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
                 urgency === 'high'
-                  ? 'bg-red-600 text-white border-red-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-red-300 dark:hover:border-red-800'
+                  ? 'bg-red-600 text-white border-red-600'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant border-outline-variant hover:border-red-300 dark:hover:border-red-800'
               }`}
             >
               Urgente
@@ -73,10 +73,10 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
             <button
               type="button"
               onClick={() => toggleUrgency('low')}
-              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
+              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
                 urgency === 'low'
-                  ? 'bg-stone-700 dark:bg-stone-600 text-white border-stone-700 dark:border-stone-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-stone-400 dark:hover:border-stone-600'
+                  ? 'bg-stone-700 dark:bg-stone-600 text-white border-stone-700 dark:border-stone-600'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant border-outline-variant hover:border-stone-400 dark:hover:border-stone-600'
               }`}
             >
               Não Urgente
@@ -93,10 +93,10 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
             <button
               type="button"
               onClick={() => toggleImportance('high')}
-              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
+              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
                 importance === 'high'
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-blue-300 dark:hover:border-blue-800'
+                  ? 'bg-blue-600 text-white border-blue-600'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant border-outline-variant hover:border-blue-300 dark:hover:border-blue-800'
               }`}
             >
               Importante
@@ -104,10 +104,10 @@ export const TaskPriorityFields: React.FC<TaskPriorityFieldsProps> = ({
             <button
               type="button"
               onClick={() => toggleImportance('low')}
-              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-all ${
+              className={`px-2 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
                 importance === 'low'
-                  ? 'bg-stone-700 dark:bg-stone-600 text-white border-stone-700 dark:border-stone-600 shadow-xs'
-                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant dark:border-[#333] hover:border-stone-400 dark:hover:border-stone-600'
+                  ? 'bg-stone-700 dark:bg-stone-600 text-white border-stone-700 dark:border-stone-600'
+                  : 'bg-white dark:bg-[#242424] text-on-surface border-outline-variant border-outline-variant hover:border-stone-400 dark:hover:border-stone-600'
               }`}
             >
               Não Importante

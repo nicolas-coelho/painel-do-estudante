@@ -294,7 +294,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner / API Status */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
             <CalendarIcon className="w-5 h-5" />
@@ -335,7 +335,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setIsPermanentModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 rounded-lg text-xs font-medium text-on-surface transition-all shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant border-outline-variant hover:bg-stone-50 dark:hover:bg-stone-800 rounded-lg text-xs font-medium text-on-surface transition-colors"
             title="Configurar conexão permanente sem precisar autenticar toda hora"
           >
             <Link2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -347,7 +347,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
               <button
                 onClick={() => loadEvents(token, currentDate)}
                 disabled={isLoading}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant dark:border-[#333] hover:bg-stone-50 dark:hover:bg-stone-800 rounded-lg text-xs font-medium text-on-surface transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant border-outline-variant hover:bg-stone-50 dark:hover:bg-stone-800 rounded-lg text-xs font-medium text-on-surface transition-colors"
                 title="Sincronizar eventos agora"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -355,14 +355,14 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
               </button>
               <button
                 onClick={() => setIsNewEventModalOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg shadow-sm transition-all"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Novo Evento</span>
               </button>
               <button
                 onClick={handleDisconnect}
-                className="px-2.5 py-1.5 text-xs text-stone-400 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-all"
+                className="px-2.5 py-1.5 text-xs text-stone-400 hover:text-red-500 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
                 title="Desconectar da API do Google"
               >
                 Desconectar
@@ -372,7 +372,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
             <button
               onClick={handleConnectApi}
               disabled={isLoading}
-              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-xl shadow-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-xl transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               <span>{isLoading ? 'Conectando...' : 'Conectar via Google (OAuth)'}</span>
@@ -395,7 +395,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
       )}
 
       {errorMsg && (
-        <div className="p-4 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 rounded-xl border border-amber-200 dark:border-amber-900/50 text-xs space-y-3 shadow-xs">
+        <div className="p-4 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 rounded-xl border border-amber-200 dark:border-amber-900/50 text-xs space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-2.5">
               <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -425,7 +425,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com?project=painel-estudante-8b2c"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-sm"
+                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
               >
                 <span>Ativar Google Calendar API no Google Cloud ↗</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -437,7 +437,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 href="https://console.firebase.google.com/project/painel-estudante-8b2c/authentication/settings"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-sm"
+                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
               >
                 <span>Autorizar Domínio no Firebase ↗</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
             {errorMsg.includes('SESSION_EXPIRED') && (
               <button
                 onClick={handleConnectApi}
-                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all shadow-sm"
+                className="px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Reconectar Conta Google</span>
@@ -459,7 +459,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 setCalendarView('official');
                 setErrorMsg(null);
               }}
-              className="px-3 py-1.5 border border-outline-variant dark:border-[#444] bg-surface-container-lowest hover:bg-stone-50 dark:hover:bg-stone-800 text-on-surface rounded-lg text-xs font-medium transition-all"
+              className="px-3 py-1.5 border border-outline-variant dark:border-[#444] bg-surface-container-lowest hover:bg-stone-50 dark:hover:bg-stone-800 text-on-surface rounded-lg text-xs font-medium transition-colors"
             >
               Ver no Modo Google Oficial (Embed Iframe)
             </button>
@@ -470,14 +470,14 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
       {/* Main Grid: Native Calendar (3 cols) + Academic Sidebar (1 col) */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-3 space-y-4">
-          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col">
             {/* Calendar Controls & Month Switcher */}
             <div className="p-4 border-b border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-surface dark:bg-[#252525]">
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-base md:text-lg capitalize text-on-surface">
                   {monthName}
                 </h3>
-                <div className="flex items-center gap-1 border border-outline-variant dark:border-[#333] rounded-lg p-0.5 bg-white dark:bg-[#1e1e1e]">
+                <div className="flex items-center gap-1 border border-outline-variant border-outline-variant rounded-lg p-0.5 bg-white dark:bg-[#1e1e1e]">
                   <button onClick={prevMonth} className="p-1 hover:bg-stone-100 dark:hover:bg-stone-800 rounded">
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -494,9 +494,9 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 <div className="flex items-center gap-1 bg-[#efeeea] dark:bg-[#1e1e1e] p-1 rounded-lg">
                   <button
                     onClick={() => setCalendarView('month')}
-                    className={`px-3 py-1 rounded-md font-medium transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                       calendarView === 'month'
-                        ? 'bg-surface-container-low text-on-surface shadow-sm'
+                        ? 'bg-surface-container-low text-on-surface'
                         : 'text-on-surface-variant'
                     }`}
                   >
@@ -504,9 +504,9 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   </button>
                   <button
                     onClick={() => setCalendarView('agenda')}
-                    className={`px-3 py-1 rounded-md font-medium transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                       calendarView === 'agenda'
-                        ? 'bg-surface-container-low text-on-surface shadow-sm'
+                        ? 'bg-surface-container-low text-on-surface'
                         : 'text-on-surface-variant'
                     }`}
                   >
@@ -514,9 +514,9 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   </button>
                   <button
                     onClick={() => setCalendarView('official')}
-                    className={`px-3 py-1 rounded-md font-medium transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                       calendarView === 'official'
-                        ? 'bg-surface-container-low text-on-surface shadow-sm'
+                        ? 'bg-surface-container-low text-on-surface'
                         : 'text-on-surface-variant'
                     }`}
                     title="Ver no Google Calendar oficial integrado"
@@ -555,7 +555,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                           setCurrentDate(new Date(y, m - 1, 1));
                         }
                       }}
-                      className="px-2.5 py-1 bg-primary hover:bg-primary-container text-on-primary rounded-md text-[11px] font-medium shrink-0 cursor-pointer shadow-xs transition-colors"
+                      className="px-2.5 py-1 bg-primary hover:bg-primary-container text-on-primary rounded-md text-[11px] font-medium shrink-0 cursor-pointer transition-colors"
                     >
                       Ir para o mês com eventos
                     </button>
@@ -563,7 +563,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 )}
 
                 {/* Days of week header */}
-                <div className="grid grid-cols-7 gap-1 text-center font-semibold text-[11px] text-[#9b9a97] uppercase tracking-wider pb-2 border-b border-[#f0f0ee] dark:border-[#2a2a2a]">
+                <div className="grid grid-cols-7 gap-1 text-center font-semibold text-[11px] text-on-surface-variant tracking-normal pb-2 border-b border-[#f0f0ee] dark:border-[#2a2a2a]">
                   <div>Dom</div>
                   <div>Seg</div>
                   <div>Ter</div>
@@ -594,7 +594,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                           setEventDate(dateStr);
                           setIsNewEventModalOpen(true);
                         }}
-                        className={`min-h-[95px] p-1.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer ${
+                        className={`min-h-[95px] p-1.5 rounded-xl border flex flex-col justify-between transition-colors cursor-pointer ${
                           isToday
                             ? 'border-blue-500 bg-blue-50/20 dark:bg-blue-950/10'
                             : 'border-[#f0f0ee] dark:border-[#2a2a2a] bg-white dark:bg-[#1e1e1e] hover:border-blue-300 dark:hover:border-blue-700'
@@ -619,7 +619,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                           {classes.map((cls, idx) => (
                             <div
                               key={`cls-${cls.course.id}-${idx}`}
-                              className="px-1.5 py-0.5 rounded font-medium text-white truncate shadow-xs flex items-center gap-1"
+                              className="px-1.5 py-0.5 rounded font-medium text-white truncate flex items-center gap-1"
                               style={{ backgroundColor: cls.course.color }}
                               title={`Aula: ${cls.course.name} (${cls.course.code}) - ${cls.time} - ${cls.room}`}
                               onClick={(e) => e.stopPropagation()}
@@ -633,7 +633,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                           {exams.map((ex) => (
                             <div
                               key={ex.exam.id}
-                              className="px-1.5 py-0.5 rounded font-medium text-white truncate shadow-xs"
+                              className="px-1.5 py-0.5 rounded font-medium text-white truncate"
                               style={{ backgroundColor: ex.course.color }}
                               title={`Prova: ${ex.exam.name} (${ex.course.name})`}
                             >
@@ -716,7 +716,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                                 setCalendarView('month');
                               }
                             }}
-                            className="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-on-surface rounded-lg text-xs font-medium flex items-center gap-1 transition-all cursor-pointer"
+                            className="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-on-surface rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
                             title="Ver este evento na Grade Mensal"
                           >
                             <CalendarIcon className="w-3.5 h-3.5" />
@@ -739,7 +739,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                     );
                   })
                 ) : (
-                  <div className="py-12 text-center text-xs text-[#9b9a97] space-y-2">
+                  <div className="py-12 text-center text-xs text-on-surface-variant space-y-2">
                     <CalendarDays className="w-8 h-8 mx-auto opacity-40" />
                     <p>Nenhum evento retornado da API do Google Calendar.</p>
                   </div>
@@ -788,8 +788,8 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
 
         {/* Sidebar: Provas Acadêmicas & Prazos */}
         <div className="space-y-4">
-          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 space-y-3 shadow-sm">
-            <h3 className="font-semibold text-xs text-on-surface-variant uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 space-y-3">
+            <h3 className="font-semibold text-xs text-on-surface-variant tracking-normal flex items-center justify-between">
               <span>Provas Agendadas</span>
               <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono">
                 {upcomingExams.length}
@@ -828,14 +828,14 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 ))}
               </div>
             ) : (
-              <div className="py-4 text-center text-xs text-[#9b9a97]">
+              <div className="py-4 text-center text-xs text-on-surface-variant">
                 Nenhuma prova agendada nas disciplinas.
               </div>
             )}
           </div>
 
-          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 space-y-3 shadow-sm">
-            <h3 className="font-semibold text-xs text-on-surface-variant uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 space-y-3">
+            <h3 className="font-semibold text-xs text-on-surface-variant tracking-normal flex items-center justify-between">
               <span>Prazos de Tarefas</span>
               <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono">
                 {upcomingTasks.length}
@@ -850,7 +850,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                     className="p-2.5 rounded-lg border border-[#f0f0ee] dark:border-[#2a2a2a] bg-[#faf9f6] dark:bg-[#252525] space-y-1"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[10px] font-medium text-[#9b9a97]">
+                      <span className="text-[10px] font-medium text-on-surface-variant">
                         {courses.find((c) => c.id === t.courseId)?.code || 'Geral'}
                       </span>
                       <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
@@ -864,7 +864,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 ))}
               </div>
             ) : (
-              <div className="py-4 text-center text-xs text-[#9b9a97]">
+              <div className="py-4 text-center text-xs text-on-surface-variant">
                 Nenhuma tarefa pendente com prazo.
               </div>
             )}
@@ -894,7 +894,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   placeholder="Ex: Aula de Revisão / Apresentação de TCC"
                   value={eventSummary}
                   onChange={(e) => setEventSummary(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 font-medium"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 font-medium"
                 />
               </div>
 
@@ -906,7 +906,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                     required
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent"
+                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent"
                   />
                 </div>
                 <div>
@@ -915,7 +915,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                     type="time"
                     value={eventStartTime}
                     onChange={(e) => setEventStartTime(e.target.value)}
-                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent"
+                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent"
                   />
                 </div>
                 <div>
@@ -924,7 +924,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                     type="time"
                     value={eventEndTime}
                     onChange={(e) => setEventEndTime(e.target.value)}
-                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent"
+                    className="w-full px-2 py-1.5 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent"
                   />
                 </div>
               </div>
@@ -936,7 +936,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   placeholder="Ex: Auditório ou link do Meet"
                   value={eventLocation}
                   onChange={(e) => setEventLocation(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -947,7 +947,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   placeholder="Anotações para a agenda..."
                   value={eventDescription}
                   onChange={(e) => setEventDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 resize-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 resize-none"
                 />
               </div>
 
@@ -955,14 +955,14 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsNewEventModalOpen(false)}
-                  className="px-3.5 py-2 border border-outline-variant dark:border-[#333] rounded-lg text-xs"
+                  className="px-3.5 py-2 border border-outline-variant border-outline-variant rounded-lg text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isCreatingEvent}
-                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-all disabled:opacity-50"
+                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium transition-colors disabled:opacity-50"
                 >
                   {isCreatingEvent ? 'Gravando no Google...' : 'Gravar no Google Calendar'}
                 </button>
@@ -1021,7 +1021,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"
                   value={icalInput}
                   onChange={(e) => setIcalInput(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 font-mono"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -1030,7 +1030,7 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   <button
                     type="button"
                     onClick={handleRemovePermanentIcal}
-                    className="px-3 py-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg text-xs font-medium transition-all"
+                    className="px-3 py-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg text-xs font-medium transition-colors"
                   >
                     Desvincular Feed
                   </button>
@@ -1040,13 +1040,13 @@ export const CalendarTab: React.FC<CalendarTabProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsPermanentModalOpen(false)}
-                    className="px-3.5 py-2 border border-outline-variant dark:border-[#333] rounded-lg text-xs font-medium hover:bg-stone-50 dark:hover:bg-stone-800"
+                    className="px-3.5 py-2 border border-outline-variant border-outline-variant rounded-lg text-xs font-medium hover:bg-stone-50 dark:hover:bg-stone-800"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium shadow-sm transition-all"
+                    className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-xs font-medium transition-colors"
                   >
                     Salvar Conexão Permanente
                   </button>

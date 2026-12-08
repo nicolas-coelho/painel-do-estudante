@@ -332,9 +332,9 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
           <div className="flex items-center gap-1 bg-[#efeeea] bg-surface-container-low p-1 rounded-lg">
             <button
               onClick={() => setFilter('in_progress')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                 filter === 'in_progress'
-                  ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                  ? 'bg-surface-container-lowest text-on-surface'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -342,9 +342,9 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
             </button>
             <button
               onClick={() => setFilter('all')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                 filter === 'all'
-                  ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                  ? 'bg-surface-container-lowest text-on-surface'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -356,7 +356,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
             <select
               value={semesterFilter}
               onChange={(e) => setSemesterFilter(e.target.value)}
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant dark:border-[#333] bg-[#efeeea] bg-surface-container-low text-on-surface focus:outline-none focus:border-blue-500 shadow-sm"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-outline-variant border-outline-variant bg-[#efeeea] bg-surface-container-low text-on-surface focus:outline-none focus:border-blue-500"
               title="Filtrar por Semestre"
             >
               <option value="all" className="bg-surface-container-lowest">Todos os Semestres</option>
@@ -369,7 +369,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsImportModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#efeeea] hover:bg-[#e4e3de] bg-surface-container-low dark:hover:bg-[#333] text-on-surface text-xs font-medium rounded-lg transition-all border border-[#e2e1de] dark:border-[#383838]"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#efeeea] hover:bg-[#e4e3de] bg-surface-container-low dark:hover:bg-[#333] text-on-surface text-xs font-medium rounded-lg transition-colors border border-[#e2e1de] dark:border-[#383838]"
             title="Importar disciplina compartilhada por um colega"
           >
             <Share2 className="w-3.5 h-3.5 text-blue-500" />
@@ -378,7 +378,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg shadow-sm transition-all"
+            className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Nova Disciplina</span>
@@ -399,7 +399,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                 setEditingCourse(c);
                 setActiveModalTab('general');
               }}
-              className="group relative bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/50 hover:shadow-md cursor-pointer transition-all overflow-hidden flex flex-col justify-between"
+              className="group relative bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/50 hover:shadow-md cursor-pointer transition-colors overflow-hidden flex flex-col justify-between"
             >
               {/* Top Accent Strip */}
               <div className="h-2 w-full" style={{ backgroundColor: c.color }} />
@@ -477,7 +477,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                 {/* Notas e Progresso da Ementa */}
                 <div className="pt-2 border-t border-[#f0f0ee] dark:border-[#2a2a2a] grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] text-[#9b9a97] uppercase tracking-wider block">Média Atual</span>
+                    <span className="text-[10px] text-on-surface-variant tracking-normal block">Média Atual</span>
                     {avg !== null && !isNaN(avg) ? (
                       <span
                         className={`font-semibold text-xs ${
@@ -487,17 +487,17 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         {avg.toFixed(1)} / 10
                       </span>
                     ) : (
-                      <span className="text-[11px] text-[#9b9a97]">Sem notas</span>
+                      <span className="text-[11px] text-on-surface-variant">Sem notas</span>
                     )}
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#9b9a97] uppercase tracking-wider block">Ementa</span>
+                    <span className="text-[10px] text-on-surface-variant tracking-normal block">Ementa</span>
                     {prog.total > 0 ? (
                       <span className="font-medium text-[11px] text-on-surface">
                         {prog.completed}/{prog.total} ({prog.percentage}%)
                       </span>
                     ) : (
-                      <span className="text-[11px] text-[#9b9a97]">0 tópicos</span>
+                      <span className="text-[11px] text-on-surface-variant">0 tópicos</span>
                     )}
                   </div>
                 </div>
@@ -505,7 +505,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
 
               {/* Card Footer */}
               <div className="px-4 py-2.5 bg-surface dark:bg-[#252525] border-t border-[#f0f0ee] dark:border-[#2a2a2a] flex items-center justify-between text-[11px]">
-                <span className="text-[#9b9a97]">
+                <span className="text-on-surface-variant">
                   {c.semester} • {c.year}
                 </span>
                 <button
@@ -549,7 +549,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   >
                     {editingCourse.code}
                   </span>
-                  <span className="text-xs text-[#9b9a97]">
+                  <span className="text-xs text-on-surface-variant">
                     {editingCourse.semester} • {editingCourse.year}
                   </span>
                 </div>
@@ -559,7 +559,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
               </div>
               <button
                 onClick={() => setEditingCourse(null)}
-                className="p-1.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-all"
+                className="p-1.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -569,7 +569,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
             <div className="flex items-center px-5 border-b border-outline-variant bg-[#faf9f6] dark:bg-[#252525] gap-1 overflow-x-auto text-xs">
               <button
                 onClick={() => setActiveModalTab('general')}
-                className={`py-3 px-3 font-medium border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                className={`py-3 px-3 font-medium border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeModalTab === 'general'
                     ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                     : 'border-transparent text-on-surface-variant hover:text-on-surface'
@@ -580,7 +580,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
               </button>
               <button
                 onClick={() => setActiveModalTab('grades')}
-                className={`py-3 px-3 font-medium border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                className={`py-3 px-3 font-medium border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeModalTab === 'grades'
                     ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                     : 'border-transparent text-on-surface-variant hover:text-on-surface'
@@ -591,7 +591,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
               </button>
               <button
                 onClick={() => setActiveModalTab('syllabus')}
-                className={`py-3 px-3 font-medium border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                className={`py-3 px-3 font-medium border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeModalTab === 'syllabus'
                     ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                     : 'border-transparent text-on-surface-variant hover:text-on-surface'
@@ -602,7 +602,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
               </button>
               <button
                 onClick={() => setActiveModalTab('tasks')}
-                className={`py-3 px-3 font-medium border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                className={`py-3 px-3 font-medium border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeModalTab === 'tasks'
                     ? 'border-blue-600 text-blue-600 dark:text-blue-400'
                     : 'border-transparent text-on-surface-variant hover:text-on-surface'
@@ -625,7 +625,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         type="text"
                         value={editingCourse.name}
                         onChange={(e) => setEditingCourse({ ...editingCourse, name: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 font-medium"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 font-medium"
                       />
                     </div>
 
@@ -635,7 +635,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         type="text"
                         value={editingCourse.code}
                         onChange={(e) => setEditingCourse({ ...editingCourse, code: e.target.value.toUpperCase() })}
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 font-mono"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 font-mono"
                       />
                     </div>
 
@@ -645,7 +645,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         type="text"
                         value={editingCourse.professor}
                         onChange={(e) => setEditingCourse({ ...editingCourse, professor: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -656,7 +656,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         value={editingCourse.schedule}
                         onChange={(e) => setEditingCourse({ ...editingCourse, schedule: e.target.value })}
                         placeholder="Ex: Ter / Qui 10:00 - 12:00"
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -667,7 +667,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         value={editingCourse.roomOrLink}
                         onChange={(e) => setEditingCourse({ ...editingCourse, roomOrLink: e.target.value })}
                         placeholder="Ex: CB-02 ou link do Meet"
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -676,7 +676,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                       <select
                         value={editingCourse.semester || '1º Semestre'}
                         onChange={(e) => setEditingCourse({ ...editingCourse, semester: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs md:text-sm"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 text-xs md:text-sm"
                       >
                         <option value="1º Semestre" className="bg-surface-container-lowest">1º Semestre</option>
                         <option value="2º Semestre" className="bg-surface-container-lowest">2º Semestre</option>
@@ -692,7 +692,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         max="10"
                         value={editingCourse.targetAverage ?? 7.0}
                         onChange={(e) => setEditingCourse({ ...editingCourse, targetAverage: parseFloat(e.target.value) || 0 })}
-                        className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 font-medium"
+                        className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 font-medium"
                       />
                     </div>
 
@@ -703,7 +703,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                           type="color"
                           value={editingCourse.color}
                           onChange={(e) => setEditingCourse({ ...editingCourse, color: e.target.value })}
-                          className="w-10 h-9 p-0.5 rounded border border-outline-variant dark:border-[#333] bg-transparent cursor-pointer"
+                          className="w-10 h-9 p-0.5 rounded border border-outline-variant border-outline-variant bg-transparent cursor-pointer"
                         />
                       </div>
                       <div className="pt-4">
@@ -712,7 +712,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                             type="checkbox"
                             checked={editingCourse.inProgress}
                             onChange={(e) => setEditingCourse({ ...editingCourse, inProgress: e.target.checked })}
-                            className="rounded border-outline-variant dark:border-[#333] text-blue-600 focus:ring-0 w-4 h-4"
+                            className="rounded border-outline-variant border-outline-variant text-blue-600 focus:ring-0 w-4 h-4"
                           />
                           <span className="font-medium text-xs">Disciplina em andamento</span>
                         </label>
@@ -723,7 +723,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#f0f0ee] dark:border-[#2a2a2a]">
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary font-medium rounded-lg shadow-sm transition-all text-xs"
+                      className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary font-medium rounded-lg transition-colors text-xs"
                     >
                       Salvar Alterações
                     </button>
@@ -739,16 +739,16 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     const avg = calculateAverage(editingCourse.grades);
                     const target = editingCourse.targetAverage ?? 7.0;
                     return (
-                      <div className="p-4 bg-surface-container-low rounded-xl border border-outline-variant dark:border-[#333] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                      <div className="p-4 bg-surface-container-low rounded-xl border border-outline-variant border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <div className={`p-3 rounded-lg text-lg ${avg !== null && !isNaN(avg) && avg >= target ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400'}`}>
                             🏆
                           </div>
                           <div>
-                            <div className="text-[11px] text-on-surface-variant uppercase tracking-wider">Média Ponderada Atual</div>
+                            <div className="text-[11px] text-on-surface-variant tracking-normal">Média Ponderada Atual</div>
                             <div className="text-xl font-bold flex items-center gap-2">
                               {avg !== null && !isNaN(avg) ? `${avg.toFixed(2)}` : 'Sem notas lançadas'}
-                              {avg !== null && !isNaN(avg) && <span className="text-xs text-[#9b9a97] font-normal">/ 10</span>}
+                              {avg !== null && !isNaN(avg) && <span className="text-xs text-on-surface-variant font-normal">/ 10</span>}
                             </div>
                           </div>
                         </div>
@@ -767,7 +767,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                                 </span>
                               )
                             ) : (
-                              <span className="text-xs text-[#9b9a97]">Aguardando lançamento de notas</span>
+                              <span className="text-xs text-on-surface-variant">Aguardando lançamento de notas</span>
                             )}
                           </div>
                         </div>
@@ -777,7 +777,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
 
                   {/* Lista de Notas Cadastradas */}
                   <div>
-                    <h4 className="font-semibold text-xs text-on-surface-variant uppercase tracking-wider mb-2">
+                    <h4 className="font-semibold text-xs text-on-surface-variant tracking-normal mb-2">
                       Provas & Trabalhos Cadastrados
                     </h4>
 
@@ -834,7 +834,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                                   <div className="flex items-center gap-2">
                                     {hasGrade ? (
                                       <span className="font-bold text-sm text-blue-600 dark:text-blue-400 font-mono">
-                                        {Number(grade.grade)} <span className="text-xs text-[#9b9a97] font-normal">/ {grade.maxGrade || 10}</span>
+                                        {Number(grade.grade)} <span className="text-xs text-on-surface-variant font-normal">/ {grade.maxGrade || 10}</span>
                                       </span>
                                     ) : (
                                       <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40">
@@ -870,7 +870,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         })}
                       </div>
                     ) : (
-                      <div className="p-4 text-center border border-dashed border-outline-variant dark:border-[#333] rounded-xl text-stone-400 text-xs">
+                      <div className="p-4 text-center border border-dashed border-outline-variant border-outline-variant rounded-xl text-stone-400 text-xs">
                         Nenhuma nota registrada para esta disciplina ainda.
                       </div>
                     )}
@@ -891,7 +891,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                           placeholder="Nome (Ex: Prova 1, Seminário)"
                           value={newGradeName}
                           onChange={(e) => setNewGradeName(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
+                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-outline-variant border-outline-variant bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
                         />
                       </div>
                       <div>
@@ -903,7 +903,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                           placeholder="Nota (Opcional se pendente)"
                           value={newGradeValue}
                           onChange={(e) => setNewGradeValue(e.target.value === '' ? '' : parseFloat(e.target.value))}
-                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
+                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-outline-variant border-outline-variant bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
                         />
                       </div>
                       <div>
@@ -914,7 +914,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                           placeholder="Peso (Padrão 1)"
                           value={newGradeWeight}
                           onChange={(e) => setNewGradeWeight(e.target.value === '' ? '' : parseFloat(e.target.value))}
-                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
+                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-outline-variant border-outline-variant bg-white dark:bg-[#1e1e1e] focus:outline-none focus:border-blue-500"
                         />
                       </div>
                     </div>
@@ -926,12 +926,12 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                           type="date"
                           value={newGradeDate}
                           onChange={(e) => setNewGradeDate(e.target.value)}
-                          className="px-2 py-1 text-xs rounded border border-outline-variant dark:border-[#333] bg-white dark:bg-[#1e1e1e]"
+                          className="px-2 py-1 text-xs rounded border border-outline-variant border-outline-variant bg-white dark:bg-[#1e1e1e]"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="px-3 py-1.5 bg-primary hover:bg-primary-container text-on-primary font-medium rounded-lg transition-all text-xs flex items-center gap-1"
+                        className="px-3 py-1.5 bg-primary hover:bg-primary-container text-on-primary font-medium rounded-lg transition-colors text-xs flex items-center gap-1"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Adicionar Nota</span>
@@ -948,7 +948,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   {(() => {
                     const prog = calculateSyllabusProgress(editingCourse.syllabus);
                     return (
-                      <div className="p-3 bg-surface-container-low rounded-xl border border-outline-variant dark:border-[#333] space-y-2">
+                      <div className="p-3 bg-surface-container-low rounded-xl border border-outline-variant border-outline-variant space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-semibold text-on-surface">Progresso da Ementa</span>
                           <span className="font-mono text-blue-600 dark:text-blue-400 font-bold">
@@ -957,7 +957,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                         </div>
                         <div className="w-full bg-[#e9e9e8] dark:bg-[#333] h-2 rounded-full overflow-hidden">
                           <div
-                            className="bg-blue-600 h-full rounded-full transition-all duration-300"
+                            className="bg-blue-600 h-full rounded-full transition-colors duration-300"
                             style={{ width: `${prog.percentage}%` }}
                           />
                         </div>
@@ -970,7 +970,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     {(editingCourse.syllabus || []).map((item) => (
                       <div
                         key={item.id}
-                        className={`flex items-center justify-between p-2.5 rounded-lg border transition-all ${
+                        className={`flex items-center justify-between p-2.5 rounded-lg border transition-colors ${
                           item.completed
                             ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/40'
                             : 'bg-surface-container-lowest border-outline-variant'
@@ -986,7 +986,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                           <span
                             className={`text-xs ${
                               item.completed
-                                ? 'line-through text-[#9b9a97] dark:text-stone-500'
+                                ? 'line-through text-on-surface-variant dark:text-stone-500'
                                 : 'text-on-surface font-medium'
                             }`}
                           >
@@ -1004,7 +1004,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     ))}
 
                     {(editingCourse.syllabus || []).length === 0 && (
-                      <div className="p-4 text-center border border-dashed border-outline-variant dark:border-[#333] rounded-xl text-stone-400 text-xs">
+                      <div className="p-4 text-center border border-dashed border-outline-variant border-outline-variant rounded-xl text-stone-400 text-xs">
                         Nenhum tópico de ementa cadastrado. Adicione os módulos da matéria abaixo.
                       </div>
                     )}
@@ -1017,11 +1017,11 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                       placeholder="Ex: Unidade 3: Árvores Binárias e Grafos"
                       value={newSyllabusTitle}
                       onChange={(e) => setNewSyllabusTitle(e.target.value)}
-                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                     />
                     <button
                       type="submit"
-                      className="px-3.5 py-2 bg-primary hover:bg-primary-container text-on-primary font-medium rounded-lg text-xs flex items-center gap-1 shadow-sm transition-all"
+                      className="px-3.5 py-2 bg-primary hover:bg-primary-container text-on-primary font-medium rounded-lg text-xs flex items-center gap-1 transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Adicionar</span>
@@ -1037,7 +1037,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     const linkedTasks = tasks.filter((t) => t.courseId === editingCourse.id);
                     if (linkedTasks.length === 0) {
                       return (
-                        <div className="p-6 text-center text-stone-400 border border-dashed border-outline-variant dark:border-[#333] rounded-xl text-xs">
+                        <div className="p-6 text-center text-stone-400 border border-dashed border-outline-variant border-outline-variant rounded-xl text-xs">
                           Nenhuma tarefa do Kanban vinculada a esta matéria.
                         </div>
                       );
@@ -1111,7 +1111,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
               </button>
               <button
                 onClick={() => setEditingCourse(null)}
-                className="px-4 py-2 bg-stone-200 dark:bg-stone-700 hover:bg-stone-300 dark:hover:bg-stone-600 text-on-surface rounded-lg text-xs font-medium transition-all"
+                className="px-4 py-2 bg-stone-200 dark:bg-stone-700 hover:bg-stone-300 dark:hover:bg-stone-600 text-on-surface rounded-lg text-xs font-medium transition-colors"
               >
                 Fechar
               </button>
@@ -1142,7 +1142,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   placeholder="Ex: Algoritmos e Estruturas de Dados"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -1154,7 +1154,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     placeholder="MC322"
                     value={newCode}
                     onChange={(e) => setNewCode(e.target.value.toUpperCase())}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 font-mono"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 font-mono"
                   />
                 </div>
                 <div>
@@ -1163,7 +1163,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     type="color"
                     value={newColor}
                     onChange={(e) => setNewColor(e.target.value)}
-                    className="w-full h-9 p-0.5 rounded border border-outline-variant dark:border-[#333] bg-transparent cursor-pointer"
+                    className="w-full h-9 p-0.5 rounded border border-outline-variant border-outline-variant bg-transparent cursor-pointer"
                   />
                 </div>
               </div>
@@ -1175,7 +1175,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   placeholder="Ex: Prof. João Silva"
                   value={newProfessor}
                   onChange={(e) => setNewProfessor(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -1187,7 +1187,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     placeholder="Ter / Qui 10h - 12h"
                     value={newSchedule}
                     onChange={(e) => setNewSchedule(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -1197,7 +1197,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     placeholder="CB-02"
                     value={newRoomOrLink}
                     onChange={(e) => setNewRoomOrLink(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -1208,7 +1208,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   <select
                     value={newSemester}
                     onChange={(e) => setNewSemester(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500 text-xs md:text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500 text-xs md:text-sm"
                   >
                     <option value="1º Semestre" className="bg-surface-container-lowest">1º Semestre</option>
                     <option value="2º Semestre" className="bg-surface-container-lowest">2º Semestre</option>
@@ -1220,7 +1220,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                     type="text"
                     value={newYear}
                     onChange={(e) => setNewYear(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -1229,13 +1229,13 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 border border-outline-variant dark:border-[#333] rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-all font-medium"
+                  className="px-4 py-2 border border-outline-variant border-outline-variant rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors font-medium"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg transition-all font-medium shadow-sm"
+                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg transition-colors font-medium"
                 >
                   Criar Disciplina
                 </button>
@@ -1248,7 +1248,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
       {/* Modal: Importar Disciplina Compartilhada por Colega */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant dark:border-[#333] w-full max-w-lg shadow-2xl p-6 space-y-4">
+          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant border-outline-variant w-full max-w-lg shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-2 bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg">
@@ -1280,7 +1280,7 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                   placeholder="Cole aqui o JSON da disciplina gerado pelo seu colega..."
                   value={importJsonText}
                   onChange={(e) => setImportJsonText(e.target.value)}
-                  className="w-full font-mono text-xs p-3 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 dark:bg-[#1a1a1a] focus:outline-none focus:border-blue-500"
+                  className="w-full font-mono text-xs p-3 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 dark:bg-[#1a1a1a] focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -1288,13 +1288,13 @@ export const CoursesTab: React.FC<CoursesTabProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsImportModalOpen(false)}
-                  className="px-4 py-2 border border-outline-variant dark:border-[#333] rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-all font-medium"
+                  className="px-4 py-2 border border-outline-variant border-outline-variant rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors font-medium"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg transition-all font-medium shadow-sm"
+                  className="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg transition-colors font-medium"
                 >
                   Importar para o Meu Painel
                 </button>

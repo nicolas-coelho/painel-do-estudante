@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { User } from 'firebase/auth';
 
 export type AppTabId =
@@ -156,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container hover:opacity-90 transition-opacity"
                   title="Sincronização com Google Firebase em Tempo Real"
                 >
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-success" />
                   <span className="font-label text-label-sm">Nuvem ativa</span>
                 </button>
               </div>
@@ -393,7 +393,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {navGroups.map((group) => (
               <div key={group.id} className="flex flex-col gap-1">
-                <div className="px-4 pt-2 pb-1 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+                <div className="px-4 pt-2 pb-1 font-label text-label-sm text-on-surface-variant tracking-normal">
                   {group.label}
                 </div>
                 {group.items.map((item) => (

@@ -253,9 +253,9 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
           <button
             type="button"
             onClick={() => setShowCompleted((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
               showCompleted
-                ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                ? 'bg-blue-600 text-white border-blue-600'
                 : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface dark:hover:text-white'
             }`}
           >
@@ -269,10 +269,10 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
 
       {/* Cabeçalhos do Eixo X (visível em md+) */}
       <div className="hidden md:grid grid-cols-2 gap-4 px-1">
-        <div className="text-center text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+        <div className="text-center text-[11px] font-bold tracking-normal text-red-600 dark:text-red-400">
           Urgente
         </div>
-        <div className="text-center text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+        <div className="text-center text-[11px] font-bold tracking-normal text-blue-600 dark:text-blue-400">
           Não Urgente
         </div>
       </div>
@@ -291,7 +291,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
               onDragOver={(e) => handleDragOver(e, cfg.id)}
               onDragLeave={(e) => handleDragLeave(e, cfg.id)}
               onDrop={(e) => handleDrop(e, cfg.id)}
-              className={`rounded-2xl p-4 border transition-all flex flex-col min-h-[240px] ${
+              className={`rounded-2xl p-4 border transition-colors flex flex-col min-h-[240px] ${
                 isOver ? cfg.dragOverClass : cfg.containerClass
               }`}
             >
@@ -319,7 +319,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                 <button
                   type="button"
                   onClick={() => onCreateTaskInQuadrant(cfg.urgency, cfg.importance)}
-                  className="p-1.5 rounded-lg bg-white/80 dark:bg-[#252525] border border-black/5 dark:border-white/10 text-on-surface-variant hover:text-on-surface dark:hover:text-white hover:shadow-xs transition-all shrink-0"
+                  className="p-1.5 rounded-lg bg-white/80 dark:bg-[#252525] border border-black/5 dark:border-white/10 text-on-surface-variant hover:text-on-surface dark:hover:text-white hover:shadow-xs transition-colors shrink-0"
                   title={`Nova atividade em ${cfg.shortLabel}`}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                       onDragEnd={handleDragEnd}
                       onClick={() => onEditTask(task)}
                       title="Clique para editar ou arraste para outro quadrante"
-                      className={`group bg-surface-container-low p-2.5 rounded-xl border border-outline-variant dark:border-[#333] hover:border-blue-400 dark:hover:border-blue-500/60 hover:shadow-sm transition-all cursor-pointer select-none ${
+                      className={`group bg-surface-container-low p-2.5 rounded-xl border border-outline-variant border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/60 hover:shadow-sm transition-colors cursor-pointer select-none ${
                         isDone ? 'opacity-70' : ''
                       } ${isDragging ? 'opacity-40 scale-[0.98] ring-2 ring-blue-500' : ''}`}
                     >
@@ -413,7 +413,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                                   )
                                 }
                                 aria-label={`Mover prioridade de ${task.name}`}
-                                className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface border border-outline-variant dark:border-[#333] focus:outline-none focus:border-blue-500 cursor-pointer"
+                                className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface border border-outline-variant border-outline-variant focus:outline-none focus:border-blue-500 cursor-pointer"
                               >
                                 <option value="do_now" className="bg-surface-container-lowest">Q1</option>
                                 <option value="schedule" className="bg-surface-container-lowest">Q2</option>
@@ -445,7 +445,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                     <span className="text-xs font-medium text-on-surface-variant">
                       Nenhuma atividade neste quadrante
                     </span>
-                    <span className="text-[11px] text-[#9b9a97] dark:text-on-surface-variant mt-0.5">
+                    <span className="text-[11px] text-on-surface-variant dark:text-on-surface-variant mt-0.5">
                       Arraste uma atividade para cá ou clique em +
                     </span>
                   </div>
@@ -463,7 +463,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
             <div className="flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-on-surface-variant shrink-0" />
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
+                <h3 className="text-xs font-bold tracking-normal text-on-surface">
                   Atividades sem classificação ({unclassifiedTasks.length})
                 </h3>
                 <p className="text-[11px] text-on-surface-variant">
@@ -495,7 +495,7 @@ export const PriorityMatrix: React.FC<PriorityMatrixProps> = ({
                   draggable
                   onDragStart={(e) => handleDragStart(e, task.id)}
                   onDragEnd={handleDragEnd}
-                  className={`group bg-surface-container-low p-3 rounded-xl border border-outline-variant dark:border-[#333] hover:border-blue-400 dark:hover:border-blue-500/60 shadow-xs transition-all space-y-2 select-none ${
+                  className={`group bg-surface-container-low p-3 rounded-xl border border-outline-variant border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/60 transition-colors space-y-2 select-none ${
                     isDone ? 'opacity-70' : ''
                   } ${isDragging ? 'opacity-40 scale-[0.98] ring-2 ring-blue-500' : ''}`}
                 >

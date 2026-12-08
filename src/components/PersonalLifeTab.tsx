@@ -534,7 +534,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
       {/* ======================================================== */}
       {/* NOTION COVER BANNER (ESTILO COZY DESK / BULLET JOURNAL)  */}
       {/* ======================================================== */}
-      <div className="relative w-full rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-xs">
+      <div className="relative w-full rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-lowest">
         {/* Imagem de Capa do Notion */}
         <div className="h-44 md:h-52 w-full relative overflow-hidden bg-stone-800">
           <img
@@ -549,7 +549,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
             <div className="absolute top-4 right-4">
               <button
                 onClick={() => setIsImportModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white backdrop-blur text-xs font-medium border border-white/20 transition-all shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white backdrop-blur text-xs font-medium border border-white/20 transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5 text-purple-300" />
                 <span>{detectedCalendarBills.filter((c) => !c.existing).length} contas na agenda</span>
@@ -588,7 +588,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
               </button>
               <button
                 onClick={handleOpenAddBill}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors"
               >
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>+ Conta a Pagar</span>
@@ -644,7 +644,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
         {/* ====================================================== */}
         {/* COLUNA ESQUERDA: BULLET JOURNAL (DAILY LOG) (7 COLS)   */}
         {/* ====================================================== */}
-        <div className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 space-y-4">
           {/* Card Header com Ícone de Nuvem */}
           <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
             <Cloud className="w-4 h-4 text-stone-400" />
@@ -896,7 +896,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
         {/* ====================================================== */}
         <div className="lg:col-span-5 space-y-5">
           {/* CARD 1: Task (Today) (igual ao print) */}
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-xs space-y-3">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
               <Cloud className="w-4 h-4 text-stone-400" />
               <span className="tracking-wide">Task</span>
@@ -931,7 +931,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
             </div>
 
             {/* Cabeçalho de Colunas: ✓ Aa Name | → | ✕ */}
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#9b9a97] dark:text-on-surface-variant px-2">
+            <div className="flex items-center justify-between text-[11px] font-mono text-on-surface-variant dark:text-on-surface-variant px-2">
               <span className="flex items-center gap-1">✓ Aa Name</span>
               <div className="flex items-center gap-3">
                 <span>→</span>
@@ -1004,7 +1004,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
           </div>
 
           {/* CARD 2: Monthly Task & Goals / Finanças do Mês (igual ao print) */}
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-xs space-y-3">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
               <Cloud className="w-4 h-4 text-stone-400" />
               <span className="tracking-wide">Monthly Task & Goals</span>
@@ -1142,7 +1142,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
       {/* ======================= MODAL CONTA A PAGAR ======================= */}
       {isBillModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-surface-container-lowest border border-outline-variant dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-surface-container-lowest border border-outline-variant border-outline-variant rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-[#f0efec] dark:border-[#2d2d2d]">
               <h3 className="text-base font-bold text-on-surface flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-emerald-600" />
@@ -1167,7 +1167,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   placeholder="Ex: Pagar a Luz, Pagar Água, Pagar o Inglês"
                   value={billTitle}
                   onChange={(e) => setBillTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
 
@@ -1181,7 +1181,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                     placeholder="Ex: 164,20"
                     value={billAmount}
                     onChange={(e) => setBillAmount(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -1194,7 +1194,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                     required
                     value={billDueDate}
                     onChange={(e) => setBillDueDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -1208,7 +1208,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   placeholder="Cole o código para copiar com 1 clique"
                   value={billBarcode}
                   onChange={(e) => setBillBarcode(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface font-mono text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface font-mono text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
 
@@ -1221,7 +1221,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   placeholder="Lembretes, detalhes de pagamento..."
                   value={billNotes}
                   onChange={(e) => setBillNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
 
@@ -1235,7 +1235,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs"
+                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
                 >
                   Salvar Conta
                 </button>
@@ -1248,7 +1248,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
       {/* ======================= MODAL COMPROMISSO ======================= */}
       {isAppModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-surface-container-lowest border border-outline-variant dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-surface-container-lowest border border-outline-variant border-outline-variant rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-[#f0efec] dark:border-[#2d2d2d]">
               <h3 className="text-base font-bold text-on-surface flex items-center gap-2">
                 <CalendarIcon className="w-4 h-4 text-blue-600" />
@@ -1273,7 +1273,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   placeholder="Ex: Marcar dentista, Consulta médica, Mercado"
                   value={appTitle}
                   onChange={(e) => setAppTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
@@ -1287,7 +1287,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                     required
                     value={appDate}
                     onChange={(e) => setAppDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
 
@@ -1299,7 +1299,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                     type="time"
                     value={appTime}
                     onChange={(e) => setAppTime(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -1313,7 +1313,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   placeholder="Ex: Consultório Dr. Marcelo"
                   value={appLocation}
                   onChange={(e) => setAppLocation(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
@@ -1326,7 +1326,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   placeholder="Ex: Levar exames anteriores..."
                   value={appNotes}
                   onChange={(e) => setAppNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-outline-variant dark:border-[#333] bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-outline-variant border-outline-variant bg-stone-50 bg-surface text-on-surface focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
 
@@ -1340,7 +1340,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-semibold shadow-xs"
+                  className="px-4 py-1.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-semibold"
                 >
                   Salvar
                 </button>
@@ -1353,7 +1353,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
       {/* ======================= MODAL IMPORTAR DA AGENDA / GEMINI ======================= */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-surface-container-lowest border border-outline-variant dark:border-[#333] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-surface-container-lowest border border-outline-variant border-outline-variant rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-[#f0efec] dark:border-[#2d2d2d]">
               <div className="flex items-center gap-2">
                 <button
@@ -1404,7 +1404,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   value={geminiText}
                   onChange={(e) => setGeminiText(e.target.value)}
                   placeholder={`Exemplo:\n• Conta de Luz - R$ 164,20 - Vencimento 15/11\n• Internet Vivo - R$ 119,90 - Vence 20/11\n• Cartão de Crédito - R$ 450,00 - 25/11/2026`}
-                  className="w-full text-xs p-3 rounded-xl border border-outline-variant dark:border-[#333] bg-surface-container-low text-on-surface font-mono focus:ring-1 focus:ring-purple-500 outline-none"
+                  className="w-full text-xs p-3 rounded-xl border border-outline-variant border-outline-variant bg-surface-container-low text-on-surface font-mono focus:ring-1 focus:ring-purple-500 outline-none"
                 />
 
                 <div className="flex items-center justify-between pt-1">
@@ -1415,7 +1415,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                     type="button"
                     onClick={handleParseAndImportGemini}
                     disabled={!geminiText.trim()}
-                    className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-xs font-semibold transition-all shadow-sm flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors flex items-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Adicionar Contas</span>
@@ -1432,7 +1432,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                   {detectedCalendarBills.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-outline-variant dark:border-[#333]"
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-outline-variant border-outline-variant"
                     >
                       <div>
                         <h5 className="font-semibold text-on-surface">
@@ -1462,7 +1462,7 @@ export const PersonalLifeTab: React.FC<PersonalLifeTabProps> = ({
                             };
                             onAddBill(newBill);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs transition-colors"
+                          className="px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-medium text-xs transition-colors"
                         >
                           Adicionar
                         </button>

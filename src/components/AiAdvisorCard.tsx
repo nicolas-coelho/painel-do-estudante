@@ -12,7 +12,6 @@ import {
   Clock,
   Lightbulb,
   RefreshCw,
-  Sparkles,
   Wallet,
 } from 'lucide-react';
 import {
@@ -194,7 +193,7 @@ const getCategoryMeta = (cat: AdviceCategory) => {
     case 'atividade':
       return { label: 'Atividade', Icon: CheckCircle2, tab: 'tasks' };
     default:
-      return { label: 'Rotina', Icon: Sparkles, tab: undefined };
+      return { label: 'Rotina', Icon: Clock, tab: undefined };
   }
 };
 
@@ -384,23 +383,23 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
   };
 
   return (
-    <section className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/50 bg-gradient-to-br from-indigo-50/70 via-white to-purple-50/40 dark:from-[#1f1e2e] dark:via-[#202020] dark:to-[#1d1c26] p-4 shadow-sm space-y-3">
+    <section className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4 space-y-3">
       {/* Cabeçalho compacto */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 shrink-0">
-            <Sparkles className="w-4 h-4" />
+          <div className="p-2 rounded-md bg-primary-soft text-primary shrink-0">
+            <Brain className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-sm md:text-base font-bold text-on-surface tracking-tight">
-                Consultor IA · Prioridades & Lembretes
+              <h2 className="font-headline text-title-md text-on-surface">
+                Consultor de Prioridades & Lembretes
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60">
+              <span className="px-2 py-0.5 rounded-full text-label-sm bg-surface-container text-on-surface-variant font-mono">
                 Gemini
               </span>
               {report && (
-                <span className="text-[11px] text-on-surface-variant">
+                <span className="text-label-sm text-on-surface-variant">
                   {formatTimestampBadge(report)}
                 </span>
               )}
@@ -421,21 +420,21 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <span
             title="Atualização automática 3x ao dia: Manhã (05h), Tarde (12h) e Noite (18h)"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant dark:border-[#333] bg-white/80 dark:bg-[#252525] text-[11px] font-medium text-on-surface-variant select-none"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-outline-variant bg-surface-container-low text-label-sm text-on-surface-variant select-none tabular-nums"
           >
             {!isCloudHydrated ? (
               <>
-                <RefreshCw className="w-3 h-3 animate-spin text-indigo-500" />
+                <RefreshCw className="w-3 h-3 animate-spin text-primary" />
                 <span>Sincronizando...</span>
               </>
             ) : isLoading ? (
               <>
-                <RefreshCw className="w-3 h-3 animate-spin text-indigo-500" />
+                <RefreshCw className="w-3 h-3 animate-spin text-primary" />
                 <span>Atualizando ({currentSlot.label})...</span>
               </>
             ) : (
               <>
-                <Clock className="w-3 h-3 text-indigo-500 dark:text-indigo-400" />
+                <Clock className="w-3 h-3 text-primary" />
                 <span>Próxima: {currentSlot.nextLabel}</span>
               </>
             )}
@@ -445,7 +444,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
             <button
               type="button"
               onClick={() => setIsExpanded((prev) => !prev)}
-              className="p-1.5 rounded-lg border border-outline-variant dark:border-[#333] bg-white/80 dark:bg-[#252525] text-on-surface-variant hover:text-on-surface dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-lg border border-outline-variant border-outline-variant bg-white/80 dark:bg-[#252525] text-on-surface-variant hover:text-on-surface dark:hover:text-white transition-colors"
               title={isExpanded ? 'Recolher consultoria' : 'Expandir consultoria'}
             >
               {isExpanded ? (
@@ -497,7 +496,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {/* Coluna 1: O que priorizar */}
             <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-outline-variant space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+              <div className="text-[11px] font-bold tracking-normal text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>O que Priorizar</span>
               </div>
@@ -565,7 +564,7 @@ export const AiAdvisorCard: React.FC<AiAdvisorCardProps> = ({
             {/* Coluna 2: Lembretes & Insight */}
             <div className="flex flex-col justify-between gap-3">
               <div className="p-3 rounded-xl bg-white/90 dark:bg-[#252525]/90 border border-outline-variant space-y-2 flex-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+                <div className="text-[11px] font-bold tracking-normal text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                   <Bell className="w-3.5 h-3.5" />
                   <span>Lembretes-Chave</span>
                 </div>

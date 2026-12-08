@@ -64,13 +64,13 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
             placeholder="Buscar por título, tag ou conteúdo..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent text-xs focus:outline-none focus:border-blue-500"
+            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-outline-variant border-outline-variant bg-transparent text-xs focus:outline-none focus:border-blue-500"
           />
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg shadow-sm transition-all"
+          className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Anotação</span>
@@ -82,7 +82,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
         {filteredNotes.map((note) => (
           <div
             key={note.id}
-            className="group bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/50 p-4 shadow-sm transition-all flex flex-col justify-between"
+            className="group bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-blue-400 dark:hover:border-blue-500/50 p-4 transition-colors flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
@@ -105,7 +105,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                       },
                     });
                   }}
-                  className="opacity-0 group-hover:opacity-100 p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-all"
+                  className="opacity-0 group-hover:opacity-100 p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-colors"
                   title="Excluir"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                   </span>
                 ))}
               </div>
-              <span className="text-[#9b9a97] text-[10px]">{formatDateBR(note.createdAt)}</span>
+              <span className="text-on-surface-variant text-[10px]">{formatDateBR(note.createdAt)}</span>
             </div>
           </div>
         ))}
@@ -161,7 +161,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                   placeholder="Ex: Resumo de Álgebra Linear ou Links Úteis"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -172,7 +172,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                   placeholder="Ex: Prova, Resumo, Algoritmos"
                   value={tagsInput}
                   onChange={(e) => setTagsInput(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -183,7 +183,7 @@ export const NotebookTab: React.FC<NotebookTabProps> = ({
                   placeholder="Escreva suas anotações, fórmulas, dicas ou referências..."
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 

@@ -214,7 +214,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
           <button
             onClick={() => setSelectedCourse('all')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all shrink-0 ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors shrink-0 ${
               selectedCourse === 'all'
                 ? 'bg-blue-600 text-white shadow'
                 : 'bg-[#efeeea] bg-surface-container-low text-on-surface-variant hover:text-on-surface'
@@ -228,7 +228,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
               <button
                 key={c.id}
                 onClick={() => setSelectedCourse(c.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all shrink-0 flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors shrink-0 flex items-center gap-1.5 ${
                   selectedCourse === c.id
                     ? 'bg-blue-600 text-white shadow'
                     : 'bg-[#efeeea] bg-surface-container-low text-on-surface-variant hover:text-on-surface'
@@ -244,7 +244,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
 
         <button
           onClick={() => handleOpenCreate()}
-          className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg shadow-sm transition-all"
+          className="flex items-center gap-2 px-3.5 py-1.5 bg-primary hover:bg-primary-container text-on-primary text-xs font-medium rounded-lg transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Tarefa</span>
@@ -277,7 +277,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
               onDragOver={(e) => handleDragOver(e, col.id)}
               onDragLeave={(e) => handleDragLeave(e, col.id)}
               onDrop={(e) => handleDrop(e, col.id)}
-              className={`flex flex-col rounded-xl p-3.5 border transition-all min-h-[440px] ${
+              className={`flex flex-col rounded-xl p-3.5 border transition-colors min-h-[440px] ${
                 isOver
                   ? 'bg-blue-50/60 dark:bg-blue-950/20 border-blue-400 dark:border-blue-500 ring-2 ring-blue-400/20 shadow-md'
                   : 'bg-surface-container-low/70 dark:bg-[#1e1e1e] border-outline-variant'
@@ -286,7 +286,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
               {/* Column Header */}
               <div className="flex items-center justify-between pb-3 px-1 border-b border-outline-variant mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-on-surface">
+                  <span className="text-xs font-bold tracking-normal text-on-surface">
                     {col.label}
                   </span>
                   <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${col.badgeColor}`}>
@@ -321,7 +321,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                       onDragEnd={handleDragEnd}
                       onClick={() => handleOpenEdit(task)}
                       title="Clique para editar prazo ou descrição"
-                      className={`group bg-surface-container-low p-3.5 rounded-xl border border-outline-variant hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md transition-all space-y-2 relative select-none cursor-pointer ${
+                      className={`group bg-surface-container-low p-3.5 rounded-xl border border-outline-variant hover:border-blue-300 dark:hover:border-blue-500/50 hover:shadow-md transition-colors space-y-2 relative select-none cursor-pointer ${
                         isDragging ? 'opacity-40 scale-[0.98] ring-2 ring-blue-500 shadow-none' : ''
                       }`}
                     >
@@ -450,7 +450,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                 )}
 
                 {colTasks.length === 0 && !isOver && (
-                  <div className="h-32 flex flex-col items-center justify-center text-xs text-on-surface-variant dark:text-[#666] border border-dashed border-outline-variant dark:border-[#333] rounded-xl p-4 text-center">
+                  <div className="h-32 flex flex-col items-center justify-center text-xs text-on-surface-variant dark:text-[#666] border border-dashed border-outline-variant border-outline-variant rounded-xl p-4 text-center">
                     <span>Nenhuma tarefa aqui</span>
                     <span className="text-[10px] text-stone-400 mt-1">Arraste um cartão para cá</span>
                   </div>
@@ -499,7 +499,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                   placeholder="Ex: Entregar Relatório do Trabalho 1"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -509,7 +509,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                   <select
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   >
                     {visibleCourses.map((c) => (
                       <option key={c.id} value={c.id} className="bg-surface-container-lowest">
@@ -524,7 +524,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value as TaskType)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   >
                     <option value="Trabalho" className="bg-surface-container-lowest">Trabalho</option>
                     <option value="Prova" className="bg-surface-container-lowest">Prova</option>
@@ -543,7 +543,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   >
                     <option value="todo" className="bg-surface-container-lowest">A Fazer</option>
                     <option value="in_progress" className="bg-surface-container-lowest">Em Andamento</option>
@@ -557,7 +557,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -576,7 +576,7 @@ export const TasksKanbanTab: React.FC<TasksKanbanTabProps> = ({
                   placeholder="Detalhes, links ou instruções da entrega..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-outline-variant dark:border-[#333] bg-transparent focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg border border-outline-variant border-outline-variant bg-transparent focus:outline-none focus:border-blue-500"
                 />
               </div>
 
